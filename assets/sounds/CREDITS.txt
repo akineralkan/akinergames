@@ -1,0 +1,646 @@
+Sound effects used in AkinerGames.
+All are Creative Commons (CC0 or CC BY) and come from Freesound (https://freesound.org).
+CC BY sounds require this attribution: keep this file next to the sounds.
+
+Far away rolling Thunder  -  lonemonk
+  sound page : https://freesound.org/people/lonemonk/sounds/239494/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : thunder-far-rolling.mp3
+  duration   : 34.8s
+
+Dark Ambience - Lonely Caverns  -  Dredile
+  sound page : https://freesound.org/people/Dredile/sounds/241946/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : cavern-lonely-dark.mp3
+  duration   : 112.8s
+
+MAGShim_Magical Shimmering Glass Crystals Compilation x6_EM  -  newlocknew
+  sound page : https://freesound.org/people/newlocknew/sounds/762195/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : magic-shimmer-glass.mp3
+  duration   : 26.7s
+
+Dark Magic Cast Loop  -  EminYILDIRIM
+  sound page : https://freesound.org/people/EminYILDIRIM/sounds/550327/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : dark-magic-cast.mp3
+  duration   : 8.3s
+
+Cave Reverberation 2  -  9voltplasma
+  sound page : https://freesound.org/people/9voltplasma/sounds/721434/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : cave-reverb-drop.mp3
+  duration   : 12.3s
+
+Shed Door Close  -  LampEight
+  sound page : https://freesound.org/people/LampEight/sounds/277165/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : door-close-heavy.mp3
+  duration   : 2.4s
+
+WoodDoorSqueak.wav  -  TampaJoey
+  sound page : https://freesound.org/people/TampaJoey/sounds/588509/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : door-squeak-wood.mp3
+  duration   : 1.9s
+
+Crickets at night  -  BonnyOrbit
+  sound page : https://freesound.org/people/BonnyOrbit/sounds/645863/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : night-crickets-chorus.mp3
+  duration   : 97.4s
+
+Sword Clash and  Slide.MP3  -  FunWithSound
+  sound page : https://freesound.org/people/FunWithSound/sounds/361485/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : sword-clash-slide.mp3
+  duration   : 6.3s
+
+Wind_Howling_NIghttime.aif  -  Dynamicell
+  sound page : https://freesound.org/people/Dynamicell/sounds/17553/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : wind-howling-night.mp3
+  duration   : 58.7s
+
+heart beat.mp3  -  greyseraphim
+  sound page : https://freesound.org/people/greyseraphim/sounds/21409/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : heartbeat.mp3
+  duration   : 41.4s
+
+Ominous Background  -  Zat_Dude
+  sound page : https://freesound.org/people/Zat_Dude/sounds/402439/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : ominous-background.mp3
+  duration   : 55.4s
+
+funeral bell-cloche funèbre.wav  -  aoristos
+  sound page : https://freesound.org/people/aoristos/sounds/329324/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : funeral-bell-toll.mp3
+  duration   : 28.9s
+
+Footsteps, Stones, A.wav  -  InspectorJ
+  sound page : https://freesound.org/people/InspectorJ/sounds/345560/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : footsteps-stone.mp3
+  duration   : 18.9s
+
+fire.crackling.mp3  -  dobroide
+  sound page : https://freesound.org/people/dobroide/sounds/4211/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : fire-crackling-short.mp3
+  duration   : 9.5s
+
+Magic  -  RICHERlandTV
+  sound page : https://freesound.org/people/RICHERlandTV/sounds/216089/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : magic-spell-cast.mp3
+  duration   : 6.9s
+
+Magic Wand Glitter  -  qubodup
+  sound page : https://freesound.org/people/qubodup/sounds/211624/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : magic-wand-glitter.mp3
+  duration   : 17.4s
+
+Magic Smite.wav  -  spookymodem
+  sound page : https://freesound.org/people/spookymodem/sounds/249819/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : magic-smite.mp3
+  duration   : 3.0s
+
+Cthulhu growl.wav  -  cylon8472
+  sound page : https://freesound.org/people/cylon8472/sounds/249686/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : monster-growl-cthulhu.mp3
+  duration   : 9.5s
+
+Monster Roar 2.wav  -  quadraslayer
+  sound page : https://freesound.org/people/quadraslayer/sounds/398908/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : monster-roar.mp3
+  duration   : 6.1s
+
+unsheath_sword.wav  -  Qat
+  sound page : https://freesound.org/people/Qat/sounds/107589/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sword-unsheath.mp3
+  duration   : 1.0s
+
+Arrow_woosh__twang_01.wav  -  strangely_gnarled
+  sound page : https://freesound.org/people/strangely_gnarled/sounds/72208/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : arrow-whoosh-twang.mp3
+  duration   : 6.6s
+
+Item Pickup  -  TreasureSounds
+  sound page : https://freesound.org/people/TreasureSounds/sounds/332629/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : item-pickup.mp3
+  duration   : 1.2s
+
+Level Up  -  qubodup
+  sound page : https://freesound.org/people/qubodup/sounds/442943/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : level-up.mp3
+  duration   : 1.7s
+
+RPG SFX #1 - Item Jingle  -  Sirkoto51
+  sound page : https://freesound.org/people/Sirkoto51/sounds/346265/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : rpg-item-jingle.mp3
+  duration   : 2.7s
+
+Ping!  -  unfa
+  sound page : https://freesound.org/people/unfa/sounds/215415/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : ui-ping.mp3
+  duration   : 6.0s
+
+ForestBirds.wav  -  HerbertBoland
+  sound page : https://freesound.org/people/HerbertBoland/sounds/28239/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : forest-birds.mp3
+  duration   : 39.7s
+
+Water drips in the cave HQ.wav  -  tosha73
+  sound page : https://freesound.org/people/tosha73/sounds/546359/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : cave-water-drips.mp3
+  duration   : 15.6s
+
+warriordrums.wav  -  Sclolex
+  sound page : https://freesound.org/people/Sclolex/sounds/209546/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : warrior-drums.mp3
+  duration   : 15.0s
+
+Wolf howl  -  NaturesTemper
+  sound page : https://freesound.org/people/NaturesTemper/sounds/398430/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : wolf-howl.mp3
+  duration   : 8.1s
+
+Heavy Impacts  -  RICHERlandTV
+  sound page : https://freesound.org/people/RICHERlandTV/sounds/232358/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : heavy-impacts.mp3
+  duration   : 11.8s
+
+PUNCH-BOXING-01.wav  -  newagesoup
+  sound page : https://freesound.org/people/newagesoup/sounds/348244/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : punch-hit.mp3
+  duration   : 4.0s
+
+Chest Opening.wav  -  spookymodem
+  sound page : https://freesound.org/people/spookymodem/sounds/202092/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : chest-opening.mp3
+  duration   : 4.9s
+
+Bubbles 001.wav  -  ristooooo1
+  sound page : https://freesound.org/people/ristooooo1/sounds/539823/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : potion-bubbles.mp3
+  duration   : 4.8s
+
+Thunder  -  Fission9
+  sound page : https://freesound.org/people/Fission9/sounds/465314/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : thunder-crack.mp3
+  duration   : 32.2s
+
+PB Bar Chimes (long)  -  petebuchwald
+  sound page : https://freesound.org/people/petebuchwald/sounds/271355/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : magic-chimes.mp3
+  duration   : 15.7s
+
+Basic Click Wooden  -  GameAudio
+  sound page : https://freesound.org/people/GameAudio/sounds/220200/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-ui-click.mp3
+  duration   : 0.5s
+
+Click - Wooden 2  -  GameAudio
+  sound page : https://freesound.org/people/GameAudio/sounds/220196/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-ui-click-soft.mp3
+  duration   : 0.5s
+
+Page Turn  -  davidbain
+  sound page : https://freesound.org/people/davidbain/sounds/136778/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-page-turn.mp3
+  duration   : 2.0s
+
+Unrolling Scroll.wav  -  spookymodem
+  sound page : https://freesound.org/people/spookymodem/sounds/202107/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-scroll-unroll.mp3
+  duration   : 3.5s
+
+Swosh Sword Swing  -  qubodup
+  sound page : https://freesound.org/people/qubodup/sounds/59992/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-sword-swing.mp3
+  duration   : 0.4s
+
+Sword hits the body.wav  -  vdovitsky
+  sound page : https://freesound.org/people/vdovitsky/sounds/411122/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-sword-hit-body.mp3
+  duration   : 1.7s
+
+Block - [Rpg] 1  -  colorsCrimsonTears
+  sound page : https://freesound.org/people/colorsCrimsonTears/sounds/641896/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-shield-block.mp3
+  duration   : 1.0s
+
+PlayerHurt2  -  mrickey13
+  sound page : https://freesound.org/people/mrickey13/sounds/515624/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-player-hurt.mp3
+  duration   : 0.5s
+
+Heal - Rpg  -  colorsCrimsonTears
+  sound page : https://freesound.org/people/colorsCrimsonTears/sounds/562292/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-heal.mp3
+  duration   : 1.2s
+
+coinBag.wav  -  tomf_
+  sound page : https://freesound.org/people/tomf_/sounds/121990/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-coin-bag.mp3
+  duration   : 0.5s
+
+Blacksmith Hammer  -  Kastenfrosch
+  sound page : https://freesound.org/people/Kastenfrosch/sounds/521972/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-blacksmith-hammer.mp3
+  duration   : 0.7s
+
+Pickaxe mining stone  -  ryanconway
+  sound page : https://freesound.org/people/ryanconway/sounds/240801/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : sfx-pickaxe-stone.mp3
+  duration   : 1.3s
+
+axe chop into wood little debris.wav  -  kyles
+  sound page : https://freesound.org/people/kyles/sounds/452554/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-axe-chop-wood.mp3
+  duration   : 0.6s
+
+Fishing Reel Cast W/ Splash  -  mwchristian95
+  sound page : https://freesound.org/people/mwchristian95/sounds/725425/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-fishing-cast.mp3
+  duration   : 3.7s
+
+Sizzle.wav  -  CHEATSman115
+  sound page : https://freesound.org/people/CHEATSman115/sounds/234124/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-cooking-sizzle.mp3
+  duration   : 1.9s
+
+Chainmail Rustle Sound  -  BeezleFM
+  sound page : https://freesound.org/people/BeezleFM/sounds/512134/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : sfx-chainmail-rustle.mp3
+  duration   : 0.5s
+
+Wooden Thud (Mono)  -  Breviceps
+  sound page : https://freesound.org/people/Breviceps/sounds/449955/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-wood-thud-error.mp3
+  duration   : 0.5s
+
+The Rustle of a Bush  -  Montacue
+  sound page : https://freesound.org/people/Montacue/sounds/178615/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-bush-rustle.mp3
+  duration   : 1.1s
+
+Shovel.wav  -  abstraktgeneriert
+  sound page : https://freesound.org/people/abstraktgeneriert/sounds/213005/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-shovel-dig.mp3
+  duration   : 1.5s
+
+Sewing Stitching Fixing Quick  -  qubodup
+  sound page : https://freesound.org/people/qubodup/sounds/807958/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-sewing-stitch.mp3
+  duration   : 0.5s
+
+Magic Enchantment  -  GammaGool
+  sound page : https://freesound.org/people/GammaGool/sounds/739444/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-enchant-magic.mp3
+  duration   : 3.7s
+
+Choir Sting 10  -  nomiqbomi
+  sound page : https://freesound.org/people/nomiqbomi/sounds/578334/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-choir-sting.mp3
+  duration   : 7.5s
+
+Success Fanfare Trumpets.mp3  -  FunWithSound
+  sound page : https://freesound.org/people/FunWithSound/sounds/456966/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : sfx-victory-trumpets.mp3
+  duration   : 4.4s
+
+Bow Release (Bow and Arrow)  -  Ali_6868
+  sound page : https://freesound.org/people/Ali_6868/sounds/384915/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : bow-release-1.mp3
+  duration   : 0.8s
+
+Large Anvil & Steel Hammer 4.wav  -  Benboncan
+  sound page : https://freesound.org/people/Benboncan/sounds/103632/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : anvil-strike-1.mp3
+  duration   : 1.4s
+
+My Tavern 1.wav  -  ralexpdx
+  sound page : https://freesound.org/people/ralexpdx/sounds/321220/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : tavern-crowd-1.mp3
+  duration   : 59.1s
+
+Birds Singing 03.wav  -  DCPoke
+  sound page : https://freesound.org/people/DCPoke/sounds/387978/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : birds-1.mp3
+  duration   : 26.1s
+
+owl.wav  -  Anthousai
+  sound page : https://freesound.org/people/Anthousai/sounds/398734/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : owl-1.mp3
+  duration   : 4.0s
+
+owl.wav  -  AndrewJonesFoto
+  sound page : https://freesound.org/people/AndrewJonesFoto/sounds/361899/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : owl-2.mp3
+  duration   : 15.2s
+
+Ambience, Night Wildlife, A.wav  -  InspectorJ
+  sound page : https://freesound.org/people/InspectorJ/sounds/352514/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : crickets-1.mp3
+  duration   : 61.1s
+
+Howling wolves  -  Kingcornz
+  sound page : https://freesound.org/people/Kingcornz/sounds/378334/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : wolves-2.mp3
+  duration   : 7.9s
+
+Fox, Vocal Cry, Distant, 01.wav  -  InspectorJ
+  sound page : https://freesound.org/people/InspectorJ/sounds/485009/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : fox-1.mp3
+  duration   : 2.1s
+
+Old Church Bell.wav  -  dsp9000
+  sound page : https://freesound.org/people/dsp9000/sounds/76405/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : church-bell-1.mp3
+  duration   : 4.4s
+
+hammering 2.wav  -  cognito perceptu
+  sound page : https://freesound.org/people/cognito perceptu/sounds/17012/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : hammering-2.mp3
+  duration   : 1.6s
+
+water_splash.wav  -  soundscalpel.com
+  sound page : https://freesound.org/people/soundscalpel.com/sounds/110393/
+  license    : CC BY 3.0  (http://creativecommons.org/licenses/by/3.0/)
+  file       : splash-3.mp3
+  duration   : 1.3s
+
+LBS_FX DOG Small Alert Bark001.wav  -  LittleBigSounds
+  sound page : https://freesound.org/people/LittleBigSounds/sounds/163459/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : dog-2.mp3
+  duration   : 2.0s
+
+Rooster Calling, Close, A.wav  -  InspectorJ
+  sound page : https://freesound.org/people/InspectorJ/sounds/439472/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : rooster-1.mp3
+  duration   : 2.3s
+
+Crow Call, Single, A.wav  -  InspectorJ
+  sound page : https://freesound.org/people/InspectorJ/sounds/418262/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : crow-1.mp3
+  duration   : 2.3s
+
+Ink Quill Writing on Parchment ASMR  -  brktkrgll
+  sound page : https://freesound.org/people/brktkrgll/sounds/856167/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : quill-write-1.mp3
+  duration   : 6.0s
+
+snd_fragment_retrieve.wav  -  gristi
+  sound page : https://freesound.org/people/gristi/sounds/562196/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : crystal-ping-1.mp3
+  duration   : 1.7s
+
+ESE - WHOOSH - EPIC - Level Up.wav  -  EpicSoundEffects
+  sound page : https://freesound.org/people/EpicSoundEffects/sounds/475889/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-whoosh-epic.mp3
+  duration   : 4.7s
+
+Woosh  -  florianreichelt
+  sound page : https://freesound.org/people/florianreichelt/sounds/683096/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-woosh.mp3
+  duration   : 1.7s
+
+quick woosh  -  florianreichelt
+  sound page : https://freesound.org/people/florianreichelt/sounds/683101/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-woosh-quick.mp3
+  duration   : 2.1s
+
+swoosh  -  Halgrimm
+  sound page : https://freesound.org/people/Halgrimm/sounds/169867/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-swoosh.mp3
+  duration   : 2.3s
+
+Reverse Crash Cymbal Projection  -  deleted_user_7146007
+  sound page : https://freesound.org/people/deleted_user_7146007/sounds/383903/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-reverse-crash.mp3
+  duration   : 8.9s
+
+Movie Trailer Boom  -  hykenfreak
+  sound page : https://freesound.org/people/hykenfreak/sounds/207755/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : trailer-boom.mp3
+  duration   : 7.0s
+
+Cinematic Impact  -  deleted_user_3277771
+  sound page : https://freesound.org/people/deleted_user_3277771/sounds/177242/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-cinematic-impact.mp3
+  duration   : 7.9s
+
+Cinematic Boom Impact Hit 2021  -  EminYILDIRIM
+  sound page : https://freesound.org/people/EminYILDIRIM/sounds/553418/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : trailer-boom-impact.mp3
+  duration   : 6.0s
+
+taiko1.aif  -  whatsanickname4u
+  sound page : https://freesound.org/people/whatsanickname4u/sounds/95624/
+  license    : CC BY 3.0  (http://creativecommons.org/licenses/by/3.0/)
+  file       : trailer-taiko.mp3
+  duration   : 11.5s
+
+Mysterious Sparkle Flourish  -  SkySpeira
+  sound page : https://freesound.org/people/SkySpeira/sounds/844398/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-sparkle-flourish.mp3
+  duration   : 3.9s
+
+Glittery Glissando.wav  -  opticaillusions
+  sound page : https://freesound.org/people/opticaillusions/sounds/521885/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-glissando.mp3
+  duration   : 8.2s
+
+Cinematic Hit With Horns.wav  -  DeVern
+  sound page : https://freesound.org/people/DeVern/sounds/427803/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-hit-horns.mp3
+  duration   : 4.4s
+
+Epic Hit Big.wav  -  Paul368
+  sound page : https://freesound.org/people/Paul368/sounds/264059/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-epic-hit.mp3
+  duration   : 7.5s
+
+choir_aah.wav  -  Diboz
+  sound page : https://freesound.org/people/Diboz/sounds/211494/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-choir-aah.mp3
+  duration   : 7.4s
+
+Angel Reveal.wav  -  MarknKris1996
+  sound page : https://freesound.org/people/MarknKris1996/sounds/608892/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-angel-reveal.mp3
+  duration   : 4.0s
+
+Deep Impact  -  Poligonstudio
+  sound page : https://freesound.org/people/Poligonstudio/sounds/441593/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : trailer-deep-impact.mp3
+  duration   : 9.6s
+
+Distant Thunder 3  -  Fission9
+  sound page : https://freesound.org/people/Fission9/sounds/581124/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : film-thunder-rumble.mp3
+  duration   : 8.2s
+
+Earth Tremor 1.wav  -  paulw2k
+  sound page : https://freesound.org/people/paulw2k/sounds/332454/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : film-earth-impact.mp3
+  duration   : 13.8s
+
+Dogs night village 01 160823_00.wav  -  klankbeeld
+  sound page : https://freesound.org/people/klankbeeld/sounds/360616/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : film-dog-bark.mp3
+  duration   : 54.9s
+
+Bells - Tocsin  -  Vrymaa
+  sound page : https://freesound.org/people/Vrymaa/sounds/770122/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : film-town-bell.mp3
+  duration   : 54.8s
+
+swordraw.wav  -  freefire66
+  sound page : https://freesound.org/people/freefire66/sounds/175957/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : film-sword-draw.mp3
+  duration   : 1.1s
+
+Sword Fight 1.MP3  -  FunWithSound
+  sound page : https://freesound.org/people/FunWithSound/sounds/361483/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : film-sword-fight.mp3
+  duration   : 14.3s
+
+Dark Tonal Magic Whoosh  -  EminYILDIRIM
+  sound page : https://freesound.org/people/EminYILDIRIM/sounds/580456/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : film-dark-whoosh.mp3
+  duration   : 19.3s
+
+Shield Bash Impact  -  Hybrid_V
+  sound page : https://freesound.org/people/Hybrid_V/sounds/319590/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : film-shield-bash.mp3
+  duration   : 1.0s
+
+Holy Protection Skill Buff  -  EminYILDIRIM
+  sound page : https://freesound.org/people/EminYILDIRIM/sounds/621206/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : film-holy-burst.mp3
+  duration   : 9.8s
+
+Flying Blade  -  loudernoises
+  sound page : https://freesound.org/people/loudernoises/sounds/334167/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : film-blade-whoosh.mp3
+  duration   : 6.6s
+
+Sword Slash Attack  -  qubodup
+  sound page : https://freesound.org/people/qubodup/sounds/184422/
+  license    : CC BY 4.0  (https://creativecommons.org/licenses/by/4.0/)
+  file       : film-sword-hit.mp3
+  duration   : 4.7s
+
+Crystal Hum 1 (wav).wav  -  necrodigits
+  sound page : https://freesound.org/people/necrodigits/sounds/35792/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : film-crystal-hum.mp3
+  duration   : 20.5s
+
+GLEAM-GLOW-SFX-CHIME.wav  -  newagesoup
+  sound page : https://freesound.org/people/newagesoup/sounds/351408/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : film-glimmer-chime.mp3
+  duration   : 5.4s
+
+Medieval Fanfare.aiff  -  tobyk
+  sound page : https://freesound.org/people/tobyk/sounds/26198/
+  license    : CC BY 3.0  (http://creativecommons.org/licenses/by/3.0/)
+  file       : film-fanfare-trumpets.mp3
+  duration   : 7.1s
+
+Choir of Voices - Single Chord  -  bone666138
+  sound page : https://freesound.org/people/bone666138/sounds/274121/
+  license    : CC0 (public domain)  (http://creativecommons.org/publicdomain/zero/1.0/)
+  file       : film-choir-swell.mp3
+  duration   : 6.3s
+
