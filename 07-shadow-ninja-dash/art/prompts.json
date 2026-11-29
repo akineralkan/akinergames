@@ -1,0 +1,18 @@
+{
+  "skyline": {
+    "kind": "bg",
+    "aspect": "16:9",
+    "characters": false,
+    "prompt": "Side-view game background of a moonlit East Asian city at night: a huge pale yellow full moon in the upper right, a deep indigo and violet starry sky, thin wispy clouds, and along the bottom half a dark purple silhouette skyline of pagoda towers, curved tiled rooftops, a castle keep and modern towers with a few small warm glowing windows. Flat and calm, dark overall so a black ninja and bright lanterns drawn on top stand out. Even from left to right with no people."
+  },
+  "run": {
+    "kind": "frames",
+    "aspect": "1:1",
+    "prompt": "A 2 by 2 grid holding 4 animation frames of one cute chibi ninja running to the right, seen from the side: a dark navy hood and outfit, a pale face band with two determined eyes, a long red scarf flowing behind, a katana hilt over the back. Frame 1 left leg forward, frame 2 legs passing, frame 3 right leg forward, frame 4 legs passing, a smooth running loop. Same ninja, same size and position in every frame."
+  },
+  "sprites": {
+    "kind": "sprites",
+    "aspect": "1:1",
+    "prompt": "Nine sprites for a side-view rooftop ninja game, every one seen from the side:\n1 (top left) the same cute chibi ninja in a dark navy hood with a long red scarf, leaping forward with one arm stretched out.\n2 (top middle) the same chibi ninja caught in a light, eyes wide, arms up in surprise, a big sweat drop.\n3 (top right) a glowing red Japanese paper lantern with gold caps and a short string on top.\n4 (middle left) a big grey metal searchlight housing with a round lens pointing straight down.\n5 (centre) a puffy purple and dark violet smoke cloud.\n6 (middle right) a black crow perched, looking left, beady yellow eye.\n7 (bottom left) a very wide, short strip of dark blue curved Japanese roof tiles with upturned ends, side view, much wider than tall.\n8 (bottom middle) a small rooftop wooden water tank on four legs.\n9 (bottom right) a flat floating wisp of dark purple shadow mist, much wider than tall."
+  }
+}
