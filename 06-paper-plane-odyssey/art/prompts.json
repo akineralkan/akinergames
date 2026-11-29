@@ -1,0 +1,14 @@
+{
+  "office": {
+    "kind": "bg",
+    "aspect": "16:9",
+    "characters": false,
+    "prompt": "Side-view game background of a bright, cosy open-plan office wall in the afternoon, seen straight from the side like a 2D platformer: a warm cream wall with two big windows showing a sunny blue sky, fluffy clouds and distant city towers, a framed abstract picture, a cork board with pinned blank notes, a wall clock without numbers. The bottom tenth is a plain blue carpet band and the top tenth a plain white ceiling band. Calm, even and repeating from left to right, warm sunny palette, with an open empty band across the middle of the wall. Nothing flying, no paper, no people."
+  },
+  "sprites": {
+    "kind": "sprites",
+    "aspect": "1:1",
+    "characters": false,
+    "prompt": "Nine sprites for a side-view paper plane flying game set in an office, every one seen straight from the side:\n1 (top left) a crisp white folded paper plane flying to the RIGHT, side view, pale blue shading on the lower wing.\n2 (top middle) a plain wooden office desk seen from the side, a thick top and two legs, nothing on it.\n3 (top right) a tall grey metal filing cabinet with three drawers and handles, front view.\n4 (middle left) a red cone-shaped pendant lamp shade with a light bulb glowing underneath.\n5 (centre) a computer monitor on a small stand with a glowing light blue screen, side-front view, nothing on the screen.\n6 (middle right) a white coffee mug with a little steam swirl.\n7 (bottom left) a green leafy potted plant in a terracotta pot.\n8 (bottom middle) a wide low metal floor heating vent grate with horizontal slots, glowing warm orange inside.\n9 (bottom right) a crumpled ball of white paper."
+  }
+}

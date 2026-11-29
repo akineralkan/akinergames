@@ -6,6 +6,7 @@
   let pl, items, fx, dist, speed, nextItem, nextDoor, popup, ventTime, papers;
   let windLoop, wasVent = false, wasGust = false, wasHeld = false;
   let gravK = 1, wideGap = 0, folds = 0, invuln = 0;   // upgrades
+  let A;
 
   function reset(api) {
     gravK = 1 - 0.07 * api.lvl('glide'); wideGap = 14 * api.lvl('wide'); folds = api.lvl('fold'); invuln = 0;
@@ -16,7 +17,8 @@
   function spawnItem() {
     const x = W + 120, r = Math.random();
     if (r < 0.3) {
-      items.push({ type: 'desk', x, w: rand(130, 190), h: rand(90, 170) });
+      const h = rand(90, 150);
+      items.push({ type: 'desk', x, w: h * 1.6, h });
       if (Math.random() < 0.55) items.push({ type: 'vent', x: x + rand(220, 300), w: 90 });
     } else if (r < 0.52) items.push({ type: 'lamp', x, w: 80, h: rand(90, 200) });
     else if (r < 0.7) items.push({ type: 'vent', x, w: 100 });
@@ -115,7 +117,53 @@
     if (popup) { popup.t -= dt; if (popup.t <= 0) popup = null; }
   }
 
+  function drawArtItem(ctx, o, api) {
+    const a = api.art, t = api.time;
+    if (o.type === 'desk') {
+      const top = FLOOR - o.h;
+      cel.img(ctx, a.desk, o.x, top - 4, o.w, o.h + 6, { ax: 0, ay: 0 });
+      cel.img(ctx, a.monitor, o.x + o.w * 0.32, top + 4, 50, null, { ay: 1 });
+      cel.img(ctx, a.mug, o.x + o.w * 0.72, top + 4, 22, null, { ay: 1 });
+      // steam curls up from the mug
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      for (let i = 0; i < 2; i++) {
+        const p = (t * 0.8 + i * 0.5) % 1, sx = o.x + o.w * 0.72 + Math.sin(p * 8 + i) * 4;
+        ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.arc(sx, top - 36 - p * 30, 4, 0, Math.PI * 1.4); ctx.stroke();
+      }
+      ctx.restore();
+      return true;
+    }
+    if (o.type === 'cabinet') {
+      cel.img(ctx, a.cabinet, o.x, FLOOR - o.h, o.w, o.h + 4, { ax: 0, ay: 0 });
+      // the plant on top sways in the draught
+      cel.img(ctx, a.plant, o.x + o.w / 2, FLOOR - o.h + 4, 50, null, { ay: 1, rot: Math.sin(t * 2.2 + o.x * 0.01) * 0.07 });
+      return true;
+    }
+    if (o.type === 'lamp') {
+      const cx = o.x + o.w / 2, sw = Math.sin(t * 1.7 + o.x * 0.01) * 0.04;
+      ctx.save(); ctx.translate(cx, CEIL); ctx.rotate(sw);
+      const flick = 0.22 + Math.sin(t * 9) * 0.03;
+      ctx.save(); ctx.globalAlpha = flick; ctx.fillStyle = '#fff3a6';
+      ctx.beginPath(); ctx.moveTo(-o.w / 2, o.h); ctx.lineTo(o.w / 2, o.h); ctx.lineTo(o.w / 2 + 50, FLOOR - CEIL); ctx.lineTo(-o.w / 2 - 50, FLOOR - CEIL); ctx.fill(); ctx.restore();
+      cel.line(ctx, 0, 0, 0, o.h - 60, '#3a3a5a', 4);
+      cel.img(ctx, a.lamp, 0, o.h + 6, o.w + 6, null, { ay: 1 });
+      ctx.restore();
+      return true;
+    }
+    if (o.type === 'vent') {
+      drawCodeItem(ctx, o, api, true);
+      cel.img(ctx, a.vent, o.x + o.w / 2, FLOOR + 10, o.w + 20, null, { ay: 1 });
+      return true;
+    }
+    return false;
+  }
+
   function drawItem(ctx, o, api) {
+    if (api.art.desk.naturalWidth && drawArtItem(ctx, o, api)) return;
+    drawCodeItem(ctx, o, api);
+  }
+
+  function drawCodeItem(ctx, o, api, wavesOnly) {
     if (o.type === 'desk') {
       const top = FLOOR - o.h;
       cel.rect(ctx, o.x, top, o.w, 18, '#c98a4b', { line: 5, depth: 5 }, 4);
@@ -144,7 +192,7 @@
         ctx.stroke();
       }
       ctx.restore();
-      cel.rect(ctx, o.x - 6, FLOOR - 12, o.w + 12, 16, '#5a6c86', { line: 4, depth: 3 }, 3);
+      if (!wavesOnly) cel.rect(ctx, o.x - 6, FLOOR - 12, o.w + 12, 16, '#5a6c86', { line: 4, depth: 3 }, 3);
     } else if (o.type === 'fan') {
       ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = '#7fd8ff'; ctx.fillRect(o.x, CEIL, o.w, 300); ctx.restore();
       ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
@@ -166,8 +214,14 @@
   }
 
   function drawPlane(ctx) {
+    const tilt = Math.atan2(pl.vy, speed * 1.6) + Math.sin(pl.wob) * 0.04;
+    if (A.state === 'over' && A.art.paper.naturalWidth) {
+      cel.img(ctx, A.art.paper, PX, pl.y, 38, null, { rot: A.time * 4 });
+      return;
+    }
+    if (cel.img(ctx, A.art.plane, PX, pl.y, 66, null, { rot: tilt, alpha: invuln > 0 ? 0.5 + Math.sin(A.time * 40) * 0.3 : 1 })) return;
     ctx.save(); ctx.translate(PX, pl.y);
-    ctx.rotate(Math.atan2(pl.vy, speed * 1.6) + Math.sin(pl.wob) * 0.04);
+    ctx.rotate(tilt);
     cel.poly(ctx, [[30, 0], [-26, -18], [-8, 2]], '#ffffff', { line: 4, depth: 0 });
     cel.poly(ctx, [[30, 0], [-8, 2], [-22, 16]], '#d6e4ff', { line: 4, depth: 0 });
     cel.poly(ctx, [[30, 0], [-8, 2], [-14, 8]], '#b8c8ee', { line: 3, depth: 0 });
@@ -176,9 +230,26 @@
 
   function draw(ctx, api) {
     cel.sky(ctx, '#f6e2bc', '#f2cf98');
-    // windows scrolling slowly
+    const wall = api.art.office, wallArt = wall.complete && wall.naturalWidth;
+    if (wallArt) {
+      // the office wall slides past slowly, mirrored tiles join without a seam
+      const tw = H * wall.naturalWidth / wall.naturalHeight, px = dist * 0.3;
+      const i0 = Math.floor(px / tw);
+      for (let i = i0; i <= i0 + Math.ceil(W / tw) + 1; i++) {
+        ctx.save(); ctx.translate(i * tw - px + (i & 1 ? tw : 0), 0); ctx.scale(i & 1 ? -1 : 1, 1);
+        ctx.drawImage(wall, 0, 0, tw, H); ctx.restore();
+      }
+      // dust motes drifting in the sunlight
+      ctx.save(); ctx.fillStyle = 'rgba(255,250,220,0.7)';
+      for (let i = 0; i < 18; i++) {
+        const x = ((i * 137 - dist * 0.15 + Math.sin(api.time * 0.5 + i) * 30) % (W + 40) + W + 40) % (W + 40) - 20;
+        const y = 80 + (i * 71) % 380 + Math.sin(api.time * 0.8 + i * 2) * 12;
+        ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
     const off = -(dist * 0.3) % 320;
-    for (let x = off - 320; x < W + 320; x += 320) {
+    for (let x = off - 320; x < W + 320 && !wallArt; x += 320) {
       cel.rect(ctx, x + 60, 90, 180, 170, '#8fd8ff', { line: 6, depth: 0 }, 6);
       cel.cloud(ctx, x + 150, 160, 0.45);
       ctx.fillStyle = 'rgba(26,16,48,0.12)'; for (let i = 0; i < 6; i++) ctx.fillRect(x + 60, 96 + i * 28, 180, 10);
@@ -190,7 +261,7 @@
     cel.rect(ctx, -10, FLOOR, W + 20, H - FLOOR + 10, '#6a8caf', { line: 5, depth: 0 });
     for (const o of items) drawItem(ctx, o, api);
     for (const p of papers) { ctx.save(); ctx.globalAlpha = p.life * 2; cel.rect(ctx, p.x, p.y, 10, 8, '#ffffff', { line: 2, depth: 0 }); ctx.restore(); }
-    if (api.state !== 'over' || fx.length === 0) drawPlane(ctx);
+    if (api.state !== 'over' || fx.length === 0 || api.art.paper.naturalWidth) drawPlane(ctx);
     cel.particles(ctx, fx, 1 / 60);
     if (api.state !== 'menu') cel.text(ctx, `${Math.floor(dist / 10)} m`, W - 90, 70, 30, '#ffffff');
     if (popup) cel.text(ctx, api.t(popup.text), W / 2, popup.vent ? 110 : H / 2, popup.vent ? 34 : 48, popup.vent ? '#ff9f1c' : '#ffffff');
@@ -212,7 +283,11 @@
       { id: 'wide', icon: '🚪', max: 4, cost: 35, name: { en: 'Wide Doorways', tr: 'Geniş Kapılar' }, desc: { en: 'Doorway gaps grow per level', tr: 'Kapı aralıkları seviye başına büyür' } },
       { id: 'fold', icon: '📄', max: 2, cost: 80, grow: 2.2, name: { en: 'Sturdy Fold', tr: 'Sağlam Katlama' }, desc: { en: 'Survive one crash per level', tr: 'Seviye başına bir kazadan kurtulur' } }
     ],
-    init(api) { windLoop = api.loop('wind-howling-night', 0.3); },
+    init(api) { A = api; windLoop = api.loop('wind-howling-night', 0.3); },
+    art: {
+      office: 'art/office.webp', plane: 'art/plane.webp', paper: 'art/paper.webp', desk: 'art/desk.webp', monitor: 'art/monitor.webp',
+      mug: 'art/mug.webp', cabinet: 'art/cabinet.webp', plant: 'art/plant.webp', lamp: 'art/lamp.webp', vent: 'art/vent.webp'
+    },
     reset: api => { wasVent = wasGust = wasHeld = false; reset(api); }, update, draw
   });
 })();
