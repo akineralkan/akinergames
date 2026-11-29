@@ -5,10 +5,12 @@
 
   let pl, obs, coins, fx, dist, speed, nextObs, coinsGot, popup, trail;
   let shields = 0, invuln = 0, reach = 34, cellPts = 0, cellValue = 5;   // upgrades
+  let drones = [], droneIn = 2;   // maintenance drones drifting behind the windows
 
   function reset(api) {
     shields = api.lvl('shield'); invuln = 0; reach = 34 + 16 * api.lvl('magnet'); cellValue = 5 + 3 * api.lvl('cells'); cellPts = 0;
     pl = { y: FLOOR - PS / 2, vy: 0, g: 1, rot: 0, run: 0, grounded: true };
+    drones = []; droneIn = 2;
     obs = []; coins = []; fx = []; trail = []; dist = 0; speed = 330; nextObs = 700; coinsGot = 0; popup = null;
   }
 
@@ -103,6 +105,10 @@
       }
     }
     if (popup) { popup.t -= dt; if (popup.t <= 0) popup = null; }
+    droneIn -= dt;
+    if (droneIn <= 0) { droneIn = rand(3, 7); drones.push({ x: W + 60, y: rand(CEIL + 70, FLOOR - 90), v: rand(0.2, 0.45), w: rand(34, 52), ph: rand(0, 6) }); }
+    for (const d of drones) d.x -= dx * d.v;
+    drones = drones.filter(d => d.x > -80);
   }
 
   function down(x, y, api) { if (api.time > 0.1) flip(); }
@@ -112,6 +118,23 @@
     for (const t of trail) {
       ctx.save(); ctx.globalAlpha = t.life * 2; ctx.fillStyle = '#29e7ff';
       ctx.fillRect(PX - 60 * (1 - t.life * 4) - 20, t.y - 4, 26, 8); ctx.restore();
+    }
+    if (api.art.run.naturalWidth) {
+      ctx.save(); ctx.translate(PX, pl.y);
+      if (shields > 0 || invuln > 0) {
+        const pulse = 1 + Math.sin(api.time * 6) * 0.05;
+        cel.img(ctx, api.art.shield, 0, 0, 82 * pulse, null, { alpha: invuln > 0 ? 0.25 + Math.sin(api.time * 40) * 0.2 : 0.28 });
+      }
+      const up = pl.rot > Math.PI / 2, over = api.state === 'over';
+      if (over) cel.img(ctx, api.art.dizzy, 0, 0, 58, null, { rot: pl.rot, flip: up });
+      else if (pl.grounded) {
+        // run cycle with a little bounce on every step
+        const bob = Math.abs(Math.sin(pl.run)) * 3;
+        ctx.rotate(pl.rot); ctx.translate(0, -bob);
+        cel.img(ctx, api.art.run, 0, PS / 2 + 3, 54, null, { frame: pl.run * 0.64, ay: 1, flip: up });
+      } else cel.img(ctx, api.art.flip, 0, 0, 58, null, { rot: api.time * 13 * pl.g, flip: up });
+      ctx.restore();
+      return;
     }
     ctx.save(); ctx.translate(PX, pl.y); ctx.rotate(pl.rot);
     const legs = pl.grounded ? Math.sin(pl.run) * 10 : 4;
@@ -130,9 +153,19 @@
 
   function draw(ctx, api) {
     cel.sky(ctx, '#0f2f4a', '#1b5d6e');
-    // lab wall panels scrolling at half speed
+    const wall = api.art.corridor, wallArt = wall.complete && wall.naturalWidth;
+    if (wallArt) {
+      // the corridor scrolls past at under half speed, mirrored tiles join without a seam
+      const tw = H * wall.naturalWidth / wall.naturalHeight, px = dist * 0.42;
+      const i0 = Math.floor(px / tw);
+      for (let i = i0; i <= i0 + Math.ceil(W / tw) + 1; i++) {
+        ctx.save(); ctx.translate(i * tw - px + (i & 1 ? tw : 0), 0); ctx.scale(i & 1 ? -1 : 1, 1);
+        ctx.drawImage(wall, 0, 0, tw, H); ctx.restore();
+      }
+      for (const d of drones) cel.img(ctx, api.art.drone, d.x, d.y + Math.sin(api.time * 2 + d.ph) * 10, d.w, null, { rot: Math.sin(api.time * 3 + d.ph) * 0.1, alpha: 0.9 });
+    }
     const off = -(dist * 0.5) % 160;
-    for (let x = off - 160; x < W + 160; x += 160) {
+    for (let x = off - 160; x < W + 160 && !wallArt; x += 160) {
       cel.rect(ctx, x + 6, CEIL + 24, 148, FLOOR - CEIL - 48, '#20455f', { line: 4, depth: 0 }, 10);
       cel.rect(ctx, x + 30, CEIL + 60, 100, 60, '#163449', { line: 3, depth: 0 }, 8);
       ctx.fillStyle = 'rgba(41,231,255,0.25)'; ctx.fillRect(x + 36, CEIL + 66, 88, 10);
@@ -140,7 +173,7 @@
     }
     // floor & ceiling
     for (const [y, h] of [[0, CEIL], [FLOOR, H - FLOOR]]) {
-      cel.rect(ctx, -10, y, W + 20, h, '#c7d6e8', { line: 6, depth: 0 });
+      cel.rect(ctx, -10, y, W + 20, h, wallArt ? '#2c3b4f' : '#c7d6e8', { line: 6, depth: 0 });
       const so = -(dist % 60);
       ctx.save(); ctx.beginPath(); ctx.rect(0, y + 6, W, h - 12); ctx.clip();
       ctx.fillStyle = '#ffd23f';
@@ -155,6 +188,18 @@
       ctx.save(); ctx.globalAlpha = 0.35 * flick; ctx.fillStyle = '#ff3b5c'; ctx.fillRect(o.x - o.w, y0, o.w * 2, y1 - y0); ctx.restore();
       cel.rect(ctx, o.x - o.w / 2, y0, o.w, y1 - y0, '#ff3b5c', { line: 4, depth: 0 }, 6);
       ctx.fillStyle = '#ffffff'; ctx.globalAlpha = flick; ctx.fillRect(o.x - 4, y0 + 4, 8, y1 - y0 - 8); ctx.globalAlpha = 1;
+      if (wallArt) {
+        const base = o.side === 'floor' ? FLOOR + 4 : CEIL - 4, tip = o.side === 'floor' ? FLOOR - o.h : CEIL + o.h;
+        cel.img(ctx, api.art.emitter, o.x, base, 52, null, { ay: 1, rot: o.side === 'floor' ? 0 : Math.PI });
+        cel.img(ctx, api.art.emitter, o.x, tip, 40, null, { ay: 1, rot: o.side === 'floor' ? Math.PI : 0 });
+        if (o.gate && o.side === 'ceil') {
+          // a warning siren spins above every laser gate
+          const on = Math.sin(api.time * 12 + o.x * 0.01) > 0;
+          if (on) { ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#ff3b5c'; ctx.beginPath(); ctx.arc(o.x + 46, CEIL + 22, 44, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+          cel.img(ctx, api.art.siren, o.x + 46, CEIL - 4, 34, null, { ay: 1, rot: Math.PI });
+        }
+        continue;
+      }
       const ey = o.side === 'floor' ? FLOOR - o.h - 14 : CEIL + o.h - 4;
       cel.rect(ctx, o.x - 26, o.side === 'floor' ? FLOOR - 22 : CEIL - 4, 52, 26, '#5a6c86', { line: 4, depth: 5 }, 6);
       cel.rect(ctx, o.x - 18, ey, 36, 18, '#8a8fa8', { line: 4, depth: 4 }, 5);
@@ -162,6 +207,7 @@
     for (const c of coins) {
       if (c.taken) continue;
       const s = Math.abs(Math.sin(api.time * 4 + c.x * 0.02));
+      if (cel.img(ctx, api.art.cell, c.x, c.y + Math.sin(api.time * 3 + c.x * 0.03) * 5, 36, null, { rot: -0.75 + Math.sin(api.time * 4 + c.x * 0.02) * 0.25 })) continue;
       ctx.save(); ctx.translate(c.x, c.y); ctx.scale(0.4 + s * 0.6, 1);
       cel.rect(ctx, -12, -16, 24, 32, '#5de2a5', { line: 4, depth: 5 }, 6);
       cel.text(ctx, '⚡', 0, 1, 18, '#ffffff', { line: 3 });
@@ -185,6 +231,10 @@
     },
     controls: { en: 'Click / tap anywhere or Space to flip gravity', tr: 'Yerçekimini çevirmek için herhangi bir yere tıkla / dokun veya Boşluk' },
     ambient: ['film-crystal-hum', 0.14],
+    art: {
+      corridor: 'art/corridor.webp', run: { src: 'art/run.webp', frames: 4 }, flip: 'art/flip.webp', dizzy: 'art/dizzy.webp',
+      emitter: 'art/emitter.webp', cell: 'art/cell.webp', shield: 'art/shield.webp', drone: 'art/drone.webp', siren: 'art/siren.webp'
+    },
     coinRate: 0.12, mastery: 500,
     upgrades: [
       { id: 'shield', icon: '🛡️', max: 2, cost: 80, grow: 2.2, name: { en: 'Force Field', tr: 'Kalkan' }, desc: { en: 'Absorbs one zap per level', tr: 'Seviye başına bir elektrik çarpmasını emer' } },

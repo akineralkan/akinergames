@@ -1,0 +1,20 @@
+{
+  "corridor": {
+    "kind": "bg",
+    "aspect": "16:9",
+    "characters": false,
+    "prompt": "Side-view game background of the inside of a sci-fi space station corridor, seen straight from the side like a 2D platformer: a back wall of teal and steel-blue panels with rounded edges, a row of round portholes showing stars and a distant purple nebula, thin glowing cyan light strips, a few pipes and small blinking consoles. The very top and very bottom of the picture are plain dark metal bands. Calm, even and repeating from left to right with no single focal point, cool teal and navy palette, so a yellow robot and red lasers drawn on top stand out."
+  },
+  "run": {
+    "kind": "frames",
+    "aspect": "1:1",
+    "characters": false,
+    "prompt": "A 2 by 2 grid holding 4 animation frames of one cute small boxy robot running to the right, seen from the side: a rounded yellow square body, a dark visor face with two glowing cyan eyes, a thin antenna with a pink ball on top, two short dark grey legs and two small arms. Frame 1 left leg forward, frame 2 legs passing, frame 3 right leg forward, frame 4 legs passing, a smooth running loop. Same robot, same size and position in every frame."
+  },
+  "sprites": {
+    "kind": "sprites",
+    "aspect": "1:1",
+    "characters": false,
+    "prompt": "Nine sprites for a sci-fi gravity runner game, side view:\n1 (top left) the same cute boxy yellow robot with a dark visor, cyan eyes and pink-ball antenna, tucked into a ball mid-flip with arms around its knees.\n2 (top middle) the same robot dizzy after a crash, spiral eyes, antenna bent, small stars circling its head.\n3 (top right) a chunky metal laser emitter turret mounted on the floor, steel grey with a glowing red lens pointing straight up.\n4 (middle left) a green energy cell battery with a white lightning bolt symbol and glowing ends.\n5 (centre) a round glowing cyan shield bubble with hexagon pattern, transparent in the middle.\n6 (middle right) a small round white maintenance drone with one blue eye and a little propeller.\n7 (bottom left) a red rotating warning siren lamp on a metal base.\n8 (bottom middle) a metal cargo crate with yellow and black hazard stripes.\n9 (bottom right) a big round industrial ventilation fan in a steel frame."
+  }
+}
