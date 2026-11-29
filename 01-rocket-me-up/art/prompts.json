@@ -1,0 +1,23 @@
+{
+  "launch": {
+    "kind": "bg",
+    "aspect": "16:9",
+    "prompt": "Side-view game background of a sunny launch meadow seen from ground level. A flat bright green grass strip runs along the whole bottom edge and fills the bottom sixth of the image, with a few daisies and small bushes on it. Behind it, soft rolling green hills, a tiny distant red-roofed village with a windmill and a small observatory dome on a hill. Above, a huge clear cartoon blue sky that gets lighter toward the horizon, with a few puffy white clouds high up. The sky fills the top two thirds and is mostly empty."
+  },
+  "space": {
+    "kind": "bg",
+    "aspect": "16:9",
+    "prompt": "Game background of deep outer space for a rocket game: a dark navy-to-purple sky full of small twinkling stars, a soft swirling pink and violet nebula drifting across, a large pink ringed planet with a yellow ring in the upper right, a small cratered grey moon on the left edge and a few tiny distant galaxies. Keep the centre mostly empty dark space so game objects stay readable."
+  },
+  "flame": {
+    "kind": "frames",
+    "aspect": "1:1",
+    "prompt": "A 2 by 2 grid holding 4 animation frames of ONLY a cartoon fire jet (rocket exhaust flame) pointing straight down, with nothing attached to it: a teardrop-shaped flame, wide and round at the top and pointed at the bottom, bright yellow core, orange middle and red tips, outlined with a thick black ink line. The 4 frames form a looping flicker: the flame length and its licking tips change slightly from frame to frame. The flame alone, no jetpack, no rocket, no person.",
+    "characters": false
+  },
+  "sprites": {
+    "kind": "sprites",
+    "aspect": "1:1",
+    "prompt": "Nine sprites for a rocket game, each a different object, same scale feel:\n1 (top left) a cute chibi kid astronaut flying straight up, seen from the front, white round space helmet with a clear blue visor showing a happy face, white spacesuit with orange trim, an orange jetpack strapped on the back, arms spread wide, no flame.\n2 (top middle) the same chibi astronaut tumbling head over heels, scared wide-eyed face, arms and legs flailing.\n3 (top right) the same chibi astronaut crouched and ready to launch, grinning, both fists raised.\n4 (middle left) a big wooden Y-shaped slingshot frame standing on a short post, no rubber band.\n5 (centre) a red metal fuel jerrycan with a white lightning bolt symbol on its side.\n6 (middle right) a shiny golden fuel jerrycan with a white star symbol, a few sparkles.\n7 (bottom left) a broken grey satellite with one bent blue solar panel, space junk.\n8 (bottom middle) a small craggy brown-grey asteroid rock with craters.\n9 (bottom right) a fluffy white cartoon cloud."
+  }
+}

@@ -86,7 +86,7 @@
       const gold = Math.random() < 0.12;
       cans.push({ x: rand(60, W - 60), y: nextCan, taken: false, gold, bob: rand(0, 6) });
       nextCan += rand(150, 240) + Math.min(260, nextCan / 60);
-      if (nextCan > 1500 && Math.random() < 0.35) birds.push({ x: Math.random() < 0.5 ? -40 : W + 40, y: nextCan + rand(-80, 80), dir: 0, hit: false });
+      if (nextCan > 1500 && Math.random() < 0.35) birds.push({ x: Math.random() < 0.5 ? -40 : W + 40, y: nextCan + rand(-80, 80), dir: 0, hit: false, kind: Math.random() < 0.5 ? 'satellite' : 'asteroid' });
     }
     for (const c of cans) {
       if (!c.taken && Math.hypot(c.x - p.x, c.y - p.y) < 42) {
@@ -136,6 +136,18 @@
   }
 
   function drawPlayer(ctx, x, y, api) {
+    const art = api.art;
+    if (art.astroFly.complete && art.astroFly.naturalWidth) {
+      // generated astronaut: a pose per moment, the looping flame strip under the jetpack, a little squash and tilt
+      const falling = p.state === 'flying' && !p.boost && p.vy < -260;
+      const pose = p.state === 'ready' && !aiming ? art.astroReady : falling ? art.astroTumble : art.astroFly;
+      const rot = falling ? p.spin * 4 + api.time * 3 : clamp(p.vx / 900, -0.5, 0.5);
+      const bob = p.state === 'ready' && !aiming ? Math.sin(api.time * 6) * 3 : 0;
+      const sq = p.boost ? 1 + Math.sin(api.time * 40) * 0.03 : 1;
+      if (p.boost) cel.img(ctx, art.flame, x - Math.sin(rot) * 18, y + Math.cos(rot) * 18, 30, 62 + Math.random() * 10, { frame: api.time * 16, rot, ay: 0 });
+      cel.img(ctx, pose, x, y + bob, 66 / sq, null, { rot });
+      return;
+    }
     ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(p.spin) * 0.5);
     if (p.boost) cel.poly(ctx, [[-12, 18], [12, 18], [0, 44 + Math.random() * 12]], '#ff9f1c', { line: 4, depth: 3 });
     cel.rect(ctx, -14, 4, 28, 20, '#ff7a2f', { line: 4, depth: 4 }, 6);             // jetpack
@@ -147,7 +159,19 @@
 
   function draw(ctx, api) {
     const alt = clamp(cam / 3400, 0, 1);
-    cel.sky(ctx, AG.mixHex('#5cc3ff', '#0b0a2e', alt), AG.mixHex('#d6f4ff', '#2a1656', alt));
+    const skyTop = AG.mixHex('#5cc3ff', '#0b0a2e', alt), skyBot = AG.mixHex('#d6f4ff', '#2a1656', alt);
+    cel.sky(ctx, skyTop, skyBot);
+    // deep space fades in with height, slowly drifting and breathing (Ken Burns)
+    const spaceK = clamp((alt - 0.18) / 0.6, 0, 1);
+    let spaceArt = false;
+    if (spaceK > 0) {
+      ctx.save();
+      const z = 1.08 + Math.sin(api.time * 0.07) * 0.03;
+      ctx.translate(W / 2 + Math.sin(api.time * 0.05) * 14, H / 2 + clamp((cam - 1200) * 0.012, 0, 50));
+      ctx.scale(z, z);
+      spaceArt = cel.cover(ctx, api.art.space, -W / 2, -H / 2, W, H, { alpha: spaceK });
+      ctx.restore();
+    }
     // stars fade in
     if (alt > 0.15) {
       ctx.save(); ctx.globalAlpha = (alt - 0.15) / 0.85;
@@ -159,21 +183,38 @@
     }
     // planet in the distance
     const ringY = 120 + (3600 - cam) * 0.08;
-    if (ringY > -200 && ringY < H + 200) {
+    if (!spaceArt && ringY > -200 && ringY < H + 200) {
       cel.circle(ctx, 780, ringY, 70, '#ff8ac2', { line: 5, depth: 16 });
       ctx.save(); ctx.strokeStyle = AG.INK; ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(780, ringY, 120, 24, -0.2, 0, Math.PI * 2); ctx.stroke();
       ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
     }
     for (const c of clouds) {
       const yy = sy(c.y * 0.9 + cam * 0.1);
-      if (yy > -80 && yy < H + 80) cel.cloud(ctx, c.x, yy, c.s, alt > 0.4 ? '#cdbaff' : '#ffffff');
+      if (yy < -80 || yy > H + 80) continue;
+      const cx = ((c.x + api.time * 12 * c.s) % (W + 300) + W + 300) % (W + 300) - 150;   // clouds drift sideways
+      if (!cel.img(ctx, api.art.cloud, cx, yy, 190 * c.s, null, { alpha: alt > 0.4 ? 0.55 : 1 })) cel.cloud(ctx, cx, yy, c.s, alt > 0.4 ? '#cdbaff' : '#ffffff');
     }
     // ground
     const g = sy(0);
+    const meadow = api.art.launch;
+    const meadowArt = meadow.complete && meadow.naturalWidth;
+    if (g < H + 10 && meadowArt) {
+      const mw = 1075, mh = 600, mt = g - 471;               // the image's grass line sits on the ground line
+      ctx.drawImage(meadow, (W - mw) / 2, mt, mw, mh);
+      if (mt + mh < H) { ctx.fillStyle = '#4f9a2c'; ctx.fillRect(0, mt + mh, W, H - mt - mh); }
+      if (mt > -140) {
+        const fade = ctx.createLinearGradient(0, mt, 0, mt + 140);
+        fade.addColorStop(0, AG.mixHex(skyTop, skyBot, clamp(mt / H, 0, 1)));
+        fade.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = fade; ctx.fillRect(0, mt - 1, W, 141);
+      }
+    }
     if (g < H + 10) {
-      cel.rect(ctx, -20, g, W + 40, 200, '#7ed957', { line: 6, depth: 0 });
-      ctx.fillStyle = '#5bb83a'; ctx.fillRect(-20, g + 24, W + 40, 200);
-      for (let i = 0; i < 9; i++) cel.circle(ctx, 60 + i * 115, g + 4, 18, '#93e86b', { line: 4, depth: 5 });
+      if (!meadowArt) {
+        cel.rect(ctx, -20, g, W + 40, 200, '#7ed957', { line: 6, depth: 0 });
+        ctx.fillStyle = '#5bb83a'; ctx.fillRect(-20, g + 24, W + 40, 200);
+        for (let i = 0; i < 9; i++) cel.circle(ctx, 60 + i * 115, g + 4, 18, '#93e86b', { line: 4, depth: 5 });
+      }
       // launch pad sign
       cel.rect(ctx, 620, g - 70, 130, 50, '#ffd23f', { line: 5, depth: 6 }, 10);
       cel.text(ctx, api.t({ en: 'SPACE ↑', tr: 'UZAY ↑' }), 685, g - 45, 24, '#ffffff');
@@ -188,13 +229,18 @@
     }
     // slingshot
     const ax = ANCHOR.x, ay = sy(ANCHOR.y);
-    cel.line(ctx, ax, sy(0), ax, ay + 30, '#a5682a', 14);
-    cel.line(ctx, ax, ay + 30, ax - 28, ay - 6, '#a5682a', 12);
-    cel.line(ctx, ax, ay + 30, ax + 28, ay - 6, '#a5682a', 12);
+    // the generated slingshot stands on the ground; its prong tips hold the band
+    const slingArt = cel.img(ctx, api.art.sling, ax, sy(0) + 4, 84, 114, { ay: 1 });
+    const tipY = slingArt ? sy(0) - 100 : ay - 6;
+    if (!slingArt) {
+      cel.line(ctx, ax, sy(0), ax, ay + 30, '#a5682a', 14);
+      cel.line(ctx, ax, ay + 30, ax - 28, ay - 6, '#a5682a', 12);
+      cel.line(ctx, ax, ay + 30, ax + 28, ay - 6, '#a5682a', 12);
+    }
     if (p.state === 'ready') {
       const px = p.x, py = sy(p.y);
       ctx.save(); ctx.strokeStyle = '#ff5a8a'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(ax - 28, ay - 6); ctx.lineTo(px, py + 6); ctx.lineTo(ax + 28, ay - 6); ctx.stroke(); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(ax - 30, tipY); ctx.lineTo(px, py + 10); ctx.lineTo(ax + 30, tipY); ctx.stroke(); ctx.restore();
       if (aiming) {
         let x = p.x, y = p.y, vx = -drag.x * powerK, vy = Math.max(200, -drag.y * powerK);
         for (let i = 0; i < 16; i++) {
@@ -212,7 +258,13 @@
       if (c.taken) continue;
       const yy = sy(c.y) + Math.sin(api.time * 3 + c.bob) * 6;
       if (yy < -40 || yy > H + 40) continue;
-      ctx.save(); ctx.translate(c.x, yy); ctx.rotate(Math.sin(api.time * 2 + c.bob) * 0.25);
+      const tilt = Math.sin(api.time * 2 + c.bob) * 0.25;
+      if (c.gold) {   // a pulsing halo marks the turbo can
+        ctx.save(); ctx.globalAlpha = 0.35 + Math.sin(api.time * 6 + c.bob) * 0.15; ctx.fillStyle = '#fff3a8';
+        ctx.beginPath(); ctx.arc(c.x, yy, 34 + Math.sin(api.time * 6) * 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+      if (cel.img(ctx, c.gold ? api.art.canGold : api.art.can, c.x, yy, 42, null, { rot: tilt })) continue;
+      ctx.save(); ctx.translate(c.x, yy); ctx.rotate(tilt);
       cel.rect(ctx, -14, -20, 28, 40, c.gold ? '#ffd23f' : '#ff4d4d', { line: 4, depth: 6 }, 6);
       cel.rect(ctx, -6, -28, 12, 8, '#8a8fa8', { line: 3, depth: 2 }, 2);
       cel.text(ctx, c.gold ? '★' : 'F', 0, 2, 20, '#fff', { line: 4 });
@@ -221,8 +273,19 @@
     for (const b of birds) {
       const yy = sy(b.y);
       if (yy < -40 || yy > H + 40) continue;
+      if (cel.img(ctx, api.art[b.kind] || api.art.asteroid, b.x, yy, b.kind === 'satellite' ? 74 : 56, null, { rot: api.time * (b.hit ? 8 : 1.5) * (b.dir || 1) })) continue;
       ctx.save(); ctx.translate(b.x, yy); ctx.scale(b.dir || 1, 1); ctx.rotate(api.time * (b.hit ? 8 : 1.5));
       cel.poly(ctx, [[-22, -10], [18, -16], [24, 8], [-10, 18]], '#9aa3b8', { line: 4, depth: 5 });
+      ctx.restore();
+    }
+    if (p.state === 'flying' && Math.abs(p.vy) > 650) {
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineCap = 'round'; ctx.lineWidth = 3;
+      const k = clamp((Math.abs(p.vy) - 650) / 700, 0, 1);
+      ctx.globalAlpha = 0.3 + 0.5 * k;
+      for (let i = 0; i < 7; i++) {
+        const lx = (i * 137 + 41) % W, ly = ((i * 211 + api.time * 900) % (H + 200)) - 100;
+        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly + 60 + 80 * k); ctx.stroke();
+      }
       ctx.restore();
     }
     drawPlayer(ctx, p.x, sy(p.y), api);
@@ -250,6 +313,12 @@
       tr: 'Fırlatmak için sürükle ve bırak · Roket için parmağını, fareyi ya da Boşluğu basılı tut; parmağına doğru döner · Oklar veya A/D ile de yön verilir'
     },
     ambient: ['wind-howling-night', 0.12],
+    art: {
+      launch: 'art/launch.webp', space: 'art/space.webp', cloud: 'art/cloud.webp', sling: 'art/sling.webp',
+      astroFly: 'art/astro-fly.webp', astroTumble: 'art/astro-tumble.webp', astroReady: 'art/astro-ready.webp',
+      flame: { src: 'art/flame.webp', frames: 4 }, can: 'art/can.webp', canGold: 'art/can-gold.webp',
+      satellite: 'art/satellite.webp', asteroid: 'art/asteroid.webp'
+    },
     coinRate: 0.05, mastery: 1500,
     upgrades: [
       { id: 'tank', icon: '⛽', max: 5, cost: 30, name: { en: 'Bigger Tank', tr: 'Büyük Depo' }, desc: { en: '+25% fuel per level', tr: 'Seviye başına +%25 yakıt' } },

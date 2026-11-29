@@ -311,6 +311,37 @@
       ctx.fillStyle = color; ctx.fillText(str, x, y);
       ctx.restore();
     },
+    /* img(ctx, art, x, y, w, h, { frame, frames, rot, flip, alpha, ax, ay }): draws generated art (api.art.<name>),
+       centred on (x, y) by default (ax/ay 0..1 move the anchor). An animation strip is `frames` equal frames side
+       by side; `frame` may be fractional (it is floored and wrapped). Returns false while the art is not loaded,
+       so a game can draw its code version instead. h defaults to w scaled by the frame's aspect ratio. */
+    img(ctx, im, x, y, w, h, o) {
+      if (!im || !im.complete || !im.naturalWidth) return false;
+      o = o || {};
+      const n = o.frames || im.agFrames || 1;
+      const fw = im.naturalWidth / n, fh = im.naturalHeight;
+      const f = ((Math.floor(o.frame || 0) % n) + n) % n;
+      if (h == null) h = w * fh / fw;
+      ctx.save();
+      ctx.translate(x, y);
+      if (o.rot) ctx.rotate(o.rot);
+      if (o.flip) ctx.scale(-1, 1);
+      if (o.alpha != null) ctx.globalAlpha *= o.alpha;
+      ctx.drawImage(im, f * fw, 0, fw, fh, -w * (o.ax == null ? 0.5 : o.ax), -h * (o.ay == null ? 0.5 : o.ay), w, h);
+      ctx.restore();
+      return true;
+    },
+    /* cover(ctx, art, x, y, w, h, { alpha }): fills the box with the art, cropped like CSS background-size: cover */
+    cover(ctx, im, x, y, w, h, o) {
+      if (!im || !im.complete || !im.naturalWidth) return false;
+      const k = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+      const sw = w / k, sh = h / k;
+      ctx.save();
+      if (o && o.alpha != null) ctx.globalAlpha *= o.alpha;
+      ctx.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, x, y, w, h);
+      ctx.restore();
+      return true;
+    },
     sky(ctx, top, bottom) {
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, top); g.addColorStop(1, bottom);
@@ -457,8 +488,20 @@
       return api.score > 0 ? Math.max(1, n) : n;   // every run that scores pays at least one coin
     };
 
+    /* generated art (tools/ART.md): def.art = { name: 'art/file.webp' | { src, frames } } -> api.art.name, an <img>
+       that cel.img / cel.cover draw once it has loaded (they return false before, so the code art still shows) */
+    const art = {};
+    Object.keys(def.art || {}).forEach(k => {
+      const a = typeof def.art[k] === 'string' ? { src: def.art[k] } : def.art[k];
+      const im = new Image();
+      im.decoding = 'async';
+      im.agFrames = a.frames || 1;
+      im.src = a.src;
+      art[k] = im;
+    });
+
     const api = {
-      W, H, cel, t: tx, ui, rand, randi, pick, clamp, lerp, dist, id: def.id,
+      W, H, cel, t: tx, ui, rand, randi, pick, clamp, lerp, dist, id: def.id, art,
       score: 0, time: 0, keys: new Set(), pointer: { x: W / 2, y: H / 2, down: false, type: 'mouse' },
       get state() { return state; },
       get best() { return best; },

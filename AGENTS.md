@@ -30,6 +30,8 @@ rule 4). Use only the shell's `down` / `move` / `up` hooks and `api.pointer`, ne
 - `assets/css/site.css`: the shared styles and every game page; `assets/css/hub.css`: the hub page only.
 - `assets/sounds/`: Freesound effects, credited in `CREDITS.txt`.
 - `assets/vfx/`: the cartoon VFX library (`README.md`).
+- `NN-game/art/`: a game's generated images (webp) and the prompts that made them (`prompts.json`). How to make,
+  place and draw them: `tools/ART.md` (`tools/gen-art.mjs`, `tools/place-art.mjs`, `cel.img` / `cel.cover` in the shell).
 - `templates/new-game/`: the starting point for a new game.
 - `tools/check-games.mjs`: enforces the design rules.
 

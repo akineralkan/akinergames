@@ -1,0 +1,12 @@
+{
+  "name": "akinergames",
+  "private": true,
+  "description": "Tooling only: the site itself is plain static files with no build.",
+  "scripts": {
+    "check": "node tools/check-games.mjs",
+    "art": "node tools/place-art.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}
