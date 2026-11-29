@@ -7,6 +7,8 @@
   let segs, lastDir, turnSide, car, k, corners, fx, skids, popup, lockSign, drift, stars, crashed;
 
   let screechLoop, sparkT = 0;
+  let flyers = [], flyIn = 1;   // drones and hover ships cruising in the air between the city and the track
+  const PROPS = ['palm', 'cone', 'crystal', 'crystals', 'pad', 'billboard'];
   const camOf = () => ({ x: car.x + Math.cos(car.vd) * 90 - W / 2, y: car.y + Math.sin(car.vd) * 90 - H / 2 });
   function init(api) {
     screechLoop = api.loop('sword-clash-slide', 0.16);
@@ -20,7 +22,12 @@
     if (prev) { turnSide = -turnSide; dir = lastDir + turnSide * Math.PI / 2; }
     lastDir = dir;
     const dx = Math.round(Math.cos(dir)), dy = Math.round(Math.sin(dir));
-    segs.push({ ax, ay, bx: ax + dx * len, by: ay + dy * len, dx, dy, len, ang: Math.atan2(dy, dx) });
+    const props = [];
+    if (prev) for (let n = 0; n < 2; n++) {   // generated props float beside the straight, clear of the road
+      const t = len * (0.3 + 0.4 * Math.random()), side = Math.random() < 0.5 ? -1 : 1, off = 170 + Math.random() * 70;
+      props.push({ kind: PROPS[Math.floor(Math.random() * PROPS.length)], x: ax + dx * t - dy * side * off, y: ay + dy * t + dx * side * off, rot: Math.random() * 6.28, ph: Math.random() * 6.28 });
+    }
+    segs.push({ ax, ay, bx: ax + dx * len, by: ay + dy * len, dx, dy, len, ang: Math.atan2(dy, dx), props });
   }
   function ensureTrack() {
     while (segs.length < k + 8) addSeg(rand(300, 520) + Math.min(200, corners * 4));
@@ -38,6 +45,7 @@
     addSeg(700);
     ensureTrack();
     car = { x: 120, y: 0, h: 0, vd: 0, v: 380, fall: 0 };
+    flyers = []; flyIn = 1;
   }
 
   function nearest() {
@@ -113,6 +121,14 @@
     for (const p of fx) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }
     fx = fx.filter(p => p.life > 0);
     if (popup) { popup.t -= dt; if (popup.t <= 0) popup = null; }
+    flyIn -= dt;
+    if (flyIn <= 0) {
+      flyIn = rand(2.5, 5);
+      const cx = car.x * 0.45, cy = car.y * 0.45, a = rand(0, Math.PI * 2), sp = rand(70, 150);
+      flyers.push({ art: Math.random() < 0.55 ? 'drone' : 'ship', w: rand(44, 70), x: cx + W / 2 - Math.cos(a) * 700, y: cy + H / 2 - Math.sin(a) * 500, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 14 });
+    }
+    for (const fl of flyers) { fl.x += fl.vx * dt; fl.y += fl.vy * dt; fl.life -= dt; }
+    flyers = flyers.filter(fl => fl.life > 0);
     if (n.d > HALF && bumpers > 0) { // Bumper upgrade: bounce back onto the track once per level
       bumpers--;
       const s = segs[n.i];
@@ -134,11 +150,12 @@
     for (let i = from; i <= to; i++) ctx.lineTo(segs[i].bx, segs[i].by);
   }
 
-  function drawCar(ctx) {
+  function drawCar(ctx, api) {
     ctx.save(); ctx.translate(car.x, car.y); ctx.rotate(car.h);
     if (crashed) ctx.scale(Math.max(0.2, 1 - car.fall), Math.max(0.2, 1 - car.fall));
-    ctx.save(); ctx.globalAlpha = 0.45; ctx.fillStyle = '#ff4fd8';
-    ctx.beginPath(); ctx.ellipse(0, 0, 42, 26, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.45 + Math.sin(api.time * 10) * 0.08; ctx.fillStyle = '#ff4fd8';
+    ctx.beginPath(); ctx.ellipse(0, 0, 46, 28, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    if (cel.img(ctx, api.art.car, 0, 0, 80)) { ctx.restore(); return; }
     for (const [wx, wy] of [[-18, -17], [18, -17], [-18, 17], [18, 17]]) cel.rect(ctx, wx - 8, wy - 5, 16, 10, '#1a1030', { line: 2, depth: 0 }, 3);
     cel.rect(ctx, -30, -16, 60, 32, '#29e7ff', { line: 5, depth: 6, shade: '#12a6d6' }, 10);
     cel.rect(ctx, -6, -11, 20, 22, '#1a1030', { line: 3, depth: 0 }, 5);
@@ -152,7 +169,21 @@
 
   function draw(ctx, api) {
     cel.sky(ctx, '#12072b', '#3c1468');
-    for (const s of stars) {
+    const city = api.art.abyss, cityArt = city.complete && city.naturalWidth;
+    if (cityArt) {
+      // mirrored 2x2 tiling is seamless even though the picture itself is not
+      const T = 520, px = car.x * 0.35, py = car.y * 0.35;
+      const i0 = Math.floor(px / T), j0 = Math.floor(py / T);
+      for (let i = i0; i <= i0 + Math.ceil(W / T) + 1; i++) for (let j = j0; j <= j0 + Math.ceil(H / T) + 1; j++) {
+        ctx.save();
+        ctx.translate(i * T - px + (i & 1 ? T : 0), j * T - py + (j & 1 ? T : 0));
+        ctx.scale(i & 1 ? -1 : 1, j & 1 ? -1 : 1);
+        ctx.drawImage(city, 0, 0, T, T);
+        ctx.restore();
+      }
+      ctx.fillStyle = 'rgba(14,6,36,0.42)'; ctx.fillRect(0, 0, W, H);
+    }
+    for (const s of (cityArt ? [] : stars)) {
       const x = ((s.x - car.x * s.z) % W + W) % W, y = ((s.y - car.y * s.z) % H + H) % H;
       ctx.fillStyle = '#fff'; ctx.fillRect(x, y, s.r, s.r);
     }
@@ -168,6 +199,20 @@
     ctx.save(); ctx.translate(-camX, -camY);
     const from = Math.max(0, k - 3), to = Math.min(segs.length - 1, k + 6);
     ctx.lineJoin = 'miter'; ctx.miterLimit = 4; ctx.lineCap = 'square';
+    if (cityArt) {
+      // cruising drones and hover ships, halfway between the city and the track
+      for (const fl of flyers) {
+        // world position that lands on screen at fl - cam * 0.45 (slower than the track)
+        cel.img(ctx, api.art[fl.art], fl.x + camX * 0.55, fl.y + camY * 0.55, fl.w, null, { rot: fl.art === 'drone' ? api.time * 0.6 : Math.atan2(fl.vy, fl.vx), alpha: 0.85 });
+      }
+      for (let i = from; i <= to; i++) for (const p of segs[i].props || []) {
+        const bob = Math.sin(api.time * 1.6 + p.ph) * 6;
+        const spin = p.kind === 'crystal' || p.kind === 'crystals' ? api.time * 0.8 + p.ph : p.kind === 'palm' ? p.rot + Math.sin(api.time * 0.9 + p.ph) * 0.08 : p.rot * 0.15;
+        const size = { palm: 120, cone: 46, crystal: 34, crystals: 52, pad: 96, billboard: 110 }[p.kind];
+        const glow = p.kind === 'pad' || p.kind === 'billboard' ? 0.75 + Math.sin(api.time * 4 + p.ph) * 0.25 : 1;
+        cel.img(ctx, api.art[p.kind], p.x, p.y + bob, size, null, { rot: spin, alpha: glow });
+      }
+    }
     const stroke = (w, c, dy) => { ctx.save(); ctx.translate(0, dy || 0); ctx.beginPath(); trackPath(ctx, from, to); ctx.lineWidth = w; ctx.strokeStyle = c; ctx.stroke(); ctx.restore(); };
     stroke(HALF * 2 + 22, 'rgba(10,4,30,0.6)', 34);          // floating shadow
     stroke(HALF * 2 + 22, '#1a1030');
@@ -188,7 +233,7 @@
       ctx.fillRect(s.x1 - 3, s.y1 - 3, 6, 6); ctx.fillRect(s.x2 - 3, s.y2 - 3, 6, 6); ctx.restore();
     }
     for (const p of fx) { ctx.save(); ctx.globalAlpha = p.life / p.max * 0.8; cel.circle(ctx, p.x, p.y, p.r * (1.5 - p.life / p.max), p.color, { line: 2, depth: 0 }); ctx.restore(); }
-    drawCar(ctx);
+    drawCar(ctx, api);
     ctx.restore();
 
     if (api.state !== 'menu') {
@@ -214,6 +259,10 @@
       tr: 'Yanlamak için fare / dokunma / Boşluk basılı tut · Düzelmek için bırak'
     },
     ambient: ['film-crystal-hum', 0.2],
+    art: {
+      abyss: 'art/abyss.webp', car: 'art/car.webp', drone: 'art/drone.webp', ship: 'art/ship.webp', palm: 'art/palm.webp',
+      cone: 'art/cone.webp', crystal: 'art/crystal.webp', crystals: 'art/crystals.webp', pad: 'art/pad.webp', billboard: 'art/billboard.webp'
+    },
     coinRate: 0.08, mastery: 900,
     upgrades: [
       { id: 'tyres', icon: '🛞', max: 4, cost: 35, name: { en: 'Wide Tyres', tr: 'Geniş Lastik' }, desc: { en: 'Wider track before you spin out', tr: 'Pistten çıkmadan önce daha geniş alan' } },

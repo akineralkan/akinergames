@@ -1,0 +1,14 @@
+{
+  "abyss": {
+    "kind": "bg",
+    "aspect": "1:1",
+    "characters": false,
+    "prompt": "Top-down view looking straight down from very high above at a futuristic synthwave city at night far below: a grid of glowing streets in hot pink and cyan, tiny dark rooftops with small lit windows, a few glowing round plazas, soft purple haze over everything. Dark overall (deep navy and purple) so bright game objects on top stay readable. An even, uniform pattern edge to edge with no horizon and no single focal point, like a seamless texture."
+  },
+  "sprites": {
+    "kind": "sprites",
+    "aspect": "1:1",
+    "characters": false,
+    "prompt": "Nine sprites for a top-down neon racing game, every one seen from directly above:\n1 (top left) a sleek cyan sports car seen from straight above, pointing to the RIGHT, hot pink racing stripes, dark tinted windshield, glowing white headlights at the right end and red tail lights at the left end.\n2 (top middle) a small black quadcopter drone seen from above with four spinning rotors and pink glowing lights.\n3 (top right) a sleek purple hover ship seen from above, pointing to the right, cyan engine glow at the back.\n4 (middle left) a neon palm tree seen from straight above, glowing cyan and pink fronds spreading out like a star.\n5 (centre) a floating glowing pink crystal shard.\n6 (middle right) a glowing orange and pink traffic cone seen from above.\n7 (bottom left) a round floating platform pad with a cyan neon ring, seen from above.\n8 (bottom middle) a floating holographic billboard frame glowing magenta, blank screen, seen from above at an angle.\n9 (bottom right) a cluster of three small glowing cyan crystal shards."
+  }
+}
