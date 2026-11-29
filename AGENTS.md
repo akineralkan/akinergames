@@ -24,8 +24,10 @@ rule 4). Use only the shell's `down` / `move` / `up` hooks and `api.pointer`, ne
 
 - `assets/js/common.js`: the shared shell (`AG.create(def)`), the cel-shade kit (`AG.cel`), sound, VFX, and the
   progression layer (coins, shop, mastery and top-10 leaderboard, saved in `localStorage` as `ag-prog-<id>`).
-- `assets/js/landing.js`: the hub grid (`GAMES`) and the Hall of Fame.
-- `assets/css/site.css`: every style, hub and games alike.
+- `assets/js/landing.js`: the hub data: `GAMES`, the filter categories (`CATS`, and `TAGS`: one to three per game) and the hub text.
+- `assets/js/hub.js`: the hub page: the featured 3D carousel (swipe, arrows, keys, autoplay, filmstrip), Surprise me,
+  the marquee, the library (category chips, search, sort), Jump back in, the Hall of Fame and the iris wipe into a game.
+- `assets/css/site.css`: the shared styles and every game page; `assets/css/hub.css`: the hub page only.
 - `assets/sounds/`: Freesound effects, credited in `CREDITS.txt`.
 - `assets/vfx/`: the cartoon VFX library (`README.md`).
 - `templates/new-game/`: the starting point for a new game.

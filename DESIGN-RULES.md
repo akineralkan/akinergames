@@ -71,6 +71,7 @@ Phones open the site over http(s), not from the desktop folder: serve the folder
 ## Adding a new game
 
 1. Copy `templates/new-game/` to `NN-your-game/` and fill in `game.js` (it already has the coins, upgrades and mastery hooks).
-2. Add the game to `GAMES` in `assets/js/landing.js`: `id`, `dir`, `bg`, `title`, `desc` and an `svg` icon.
+2. Add the game to `GAMES` in `assets/js/landing.js`: `id`, `dir`, `bg`, `title`, `desc` and an `svg` icon, and give it
+   one to three categories in `TAGS` (keys of `CATS`). The hub's carousel, filters and NEW ribbon pick it up from there.
 3. Run `node tools/check-games.mjs` and fix anything it reports.
 4. Play it on a phone (or in a browser's device emulation with touch on) in landscape and portrait, start to finish.

@@ -11,23 +11,62 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/hub.css">
 </head>
-<body>
+<body class="hub">
+<div class="hx-sky" id="hx-sky" aria-hidden="true"></div>
 <header class="hub-header">
   <a class="hub-logo" href="index.html">
     <span class="hub-logo-badge">A</span>
     <h1>Akiner<span>Games</span></h1>
   </a>
   <div class="hub-actions">
+    <div class="hx-stats" id="hx-stats"></div>
     <button class="ag-pill" id="hub-mute" type="button" title="Sound / Ses"></button>
     <button class="ag-pill" id="hub-lang" type="button"></button>
   </div>
 </header>
 <div class="hub-fx" id="hub-fx"></div>
 <p class="hub-tag" id="hub-tag"></p>
-<main class="hub-grid" id="hub-grid"></main>
+
+<section class="hx-hero" id="hx-hero" aria-roledescription="carousel">
+  <div class="hx-panel">
+    <div class="hx-bd" id="hx-bd0"></div><div class="hx-bd" id="hx-bd1"></div>
+    <div class="hx-rays" aria-hidden="true"></div>
+    <div class="hx-stage" id="hx-stage" tabindex="0">
+      <span class="hx-kicker" id="hx-kicker"></span>
+      <div class="hx-track" id="hx-track"></div>
+      <button class="hx-arrow hx-prev" id="hx-prev" type="button">&#8249;</button>
+      <button class="hx-arrow hx-next" id="hx-next" type="button">&#8250;</button>
+    </div>
+    <div class="hx-info" id="hx-info" aria-live="polite"></div>
+    <div class="hx-strip" id="hx-strip" role="tablist"></div>
+  </div>
+</section>
+
+<div class="hx-mq-wrap"><div class="hx-marquee"><div class="hx-mq-track" id="hx-mq"></div></div></div>
+
+<section class="hx-lib" id="hx-lib">
+  <h2 class="hx-lib-title"><span id="hx-lib-title"></span> <b id="hx-lib-count"></b></h2>
+  <div class="hx-bar">
+    <div class="hx-chips" id="hx-chips"></div>
+    <div class="hx-tools">
+      <label class="hx-search"><span aria-hidden="true">🔎</span><input type="search" id="hx-q" autocomplete="off" spellcheck="false"></label>
+      <label class="hx-sort"><span aria-hidden="true">⇅</span><select id="hx-sort"></select></label>
+    </div>
+  </div>
+  <div class="hx-rail-box" id="hx-rail-box" hidden>
+    <h3 class="hx-rail-title" id="hx-rail-title"></h3>
+    <div class="hx-rail" id="hx-rail"></div>
+  </div>
+  <div class="hx-grid" id="hx-grid"></div>
+  <div class="hx-empty" id="hx-empty" hidden><p id="hx-empty-text"></p><button class="ag-btn2" id="hx-clear" type="button"></button></div>
+</section>
+
+<section class="hub-fame" id="hub-fame"></section>
 <footer class="hub-footer" id="hub-footer"></footer>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/landing.js"></script>
+<script src="assets/js/hub.js"></script>
 </body>
 </html>

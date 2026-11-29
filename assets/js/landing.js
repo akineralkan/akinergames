@@ -1,4 +1,4 @@
-/* AkinerGames hub: builds the game grid in English or Turkish. */
+/* AkinerGames hub data: the games (GAMES), their categories (CATS, TAGS) and the hub text. assets/js/hub.js draws the page. */
 (function () {
   'use strict';
   const S = 'stroke="#1a1030" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
@@ -273,11 +273,32 @@
         <path d="M8 30 Q14 22 20 30 Q26 22 32 30 Q26 36 20 32 Q14 36 8 30Z" fill="#3b2416" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/></svg>` }
   ];
 
+  /* categories: the filter chips on the hub; every game lists one to three */
+  const CATS = {
+    arcade: { icon: '🕹️', name: { en: 'Arcade', tr: 'Arcade' } },
+    action: { icon: '⚔️', name: { en: 'Action', tr: 'Aksiyon' } },
+    physics: { icon: '🧲', name: { en: 'Physics', tr: 'Fizik' } },
+    puzzle: { icon: '🧩', name: { en: 'Puzzle', tr: 'Bulmaca' } },
+    strategy: { icon: '♟️', name: { en: 'Strategy', tr: 'Strateji' } },
+    sports: { icon: '⚽', name: { en: 'Sports', tr: 'Spor' } },
+    idle: { icon: '🔥', name: { en: 'Idle', tr: 'Tıklama' } }
+  };
+  const TAGS = {
+    rocket: ['physics', 'arcade'], skyline: ['puzzle', 'physics'], drift: ['arcade'], bubble: ['puzzle', 'arcade'],
+    gravity: ['arcade', 'action'], plane: ['arcade'], ninja: ['action', 'arcade'], planet: ['physics', 'arcade'],
+    sushi: ['arcade'], laser: ['puzzle'], grapple: ['physics', 'action'], gulp: ['arcade'],
+    catapult: ['physics', 'strategy'], toyfort: ['strategy'], missile: ['action', 'arcade'], doodle: ['puzzle', 'physics'],
+    rhythm: ['action'], thief: ['puzzle'], lava: ['action'], golf: ['sports', 'physics'],
+    sumo: ['physics', 'arcade'], coconut: ['sports'], pool: ['strategy', 'sports'], fiesta: ['strategy', 'action'],
+    eras: ['strategy'], sledder: ['physics', 'puzzle'], sucuk: ['idle']
+  };
+  GAMES.forEach((g, i) => { g.n = i + 1; g.tags = TAGS[g.id] || ['arcade']; });
+
   const TEXT = {
     tag: { en: '27 bite-sized cartoon games. Earn coins, buy upgrades and climb every leaderboard!', tr: '27 minik çizgi film oyunu. Altın kazan, geliştirme al ve her liderlik tablosunda yüksel!' },
     play: { en: 'PLAY', tr: 'OYNA' },
     best: { en: 'Best', tr: 'En iyi' },
-    footer: { en: 'Made with love by Akiner · Works offline, right from your desktop', tr: 'Akiner tarafından sevgiyle yapıldı · Masaüstünden çevrimdışı çalışır' },
+    footer: { en: 'Made with love by Akiner · Free to play in any browser', tr: 'Akiner tarafından sevgiyle yapıldı · Her tarayıcıda ücretsiz' },
     credits: { en: 'Sound credits (Freesound)', tr: 'Ses emeği geçenler (Freesound)' },
     lang: { en: 'TÜRKÇE', tr: 'ENGLISH' },
     fame: { en: 'Hall of Fame', tr: 'Şöhretler Listesi' },
@@ -287,75 +308,30 @@
     coins: { en: 'Coins', tr: 'Altın' },
     mastery: { en: 'Mastery', tr: 'Ustalık' },
     lv: { en: 'Lv', tr: 'Sv' },
-    none: { en: 'not played yet', tr: 'henüz oynanmadı' }
+    none: { en: 'not played yet', tr: 'henüz oynanmadı' },
+    isNew: { en: 'NEW', tr: 'YENİ' },
+    featured: { en: 'Featured', tr: 'Öne çıkan' },
+    surprise: { en: 'Surprise me', tr: 'Beni şaşırt' },
+    prev: { en: 'Previous game', tr: 'Önceki oyun' },
+    next: { en: 'Next game', tr: 'Sonraki oyun' },
+    pick: { en: 'Pick a game', tr: 'Bir oyun seç' },
+    library: { en: 'Game Library', tr: 'Oyun Kütüphanesi' },
+    all: { en: 'All', tr: 'Tümü' },
+    search: { en: 'Search games…', tr: 'Oyun ara…' },
+    sort: { en: 'Sort', tr: 'Sırala' },
+    sortFeatured: { en: 'Featured order', tr: 'Öne çıkan sıra' },
+    sortPlayed: { en: 'Most played', tr: 'En çok oynanan' },
+    sortAz: { en: 'A to Z', tr: 'A’dan Z’ye' },
+    sortNew: { en: 'Newest first', tr: 'Önce en yeni' },
+    jump: { en: 'Jump back in', tr: 'Kaldığın yerden devam' },
+    runs: { en: 'runs', tr: 'oyun' },
+    empty: { en: 'No game matches that. Try another word or category.', tr: 'Buna uyan oyun yok. Başka bir kelime ya da kategori dene.' },
+    clear: { en: 'Show all games', tr: 'Tüm oyunları göster' },
+    played: { en: 'Played', tr: 'Oynanan' },
+    totalCoins: { en: 'Coins in all games', tr: 'Tüm oyunlardaki altın' },
+    totalMastery: { en: 'Mastery levels in all games', tr: 'Tüm oyunlardaki ustalık seviyeleri' },
+    swipe: { en: 'Swipe, drag or use the arrow keys', tr: 'Kaydır, sürükle ya da ok tuşlarını kullan' }
   };
 
-  const grid = document.getElementById('hub-grid');
-  function render() {
-    const t = AG.tx;
-    document.title = 'AkinerGames';
-    document.getElementById('hub-lang').textContent = t(TEXT.lang);
-    document.getElementById('hub-tag').textContent = t(TEXT.tag);
-    document.getElementById('hub-footer').innerHTML = `${t(TEXT.footer)} · <a href="assets/sounds/CREDITS.txt">${t(TEXT.credits)}</a>`;
-    document.getElementById('hub-mute').textContent = AG.muted ? '🔇' : '🔊';
-    grid.innerHTML = GAMES.map((g, i) => {
-      const pr = AG.progress(g.id);
-      const best = Math.max(+(localStorage.getItem('ag-best-' + g.id) || 0), pr.board.length ? pr.board[0].s : 0);
-      const other = AG.lang === 'en' ? g.title.tr : g.title.en;
-      return `<a class="card" href="${g.dir}/index.html">
-        <div class="card-thumb" style="background:${g.bg}">
-          <span class="card-num">${i + 1}</span>
-          ${best ? `<span class="card-best">${t(TEXT.best)}: ${best}</span>` : ''}
-          ${g.svg}
-        </div>
-        <div class="card-body">
-          <h2>${t(g.title)}</h2>
-          <h3>${other}</h3>
-          <p>${t(g.desc)}</p>
-          <div class="card-prog"><span><i class="ag-coin"></i>${AG.fmt(pr.coins)}</span><span>${t(TEXT.mastery)} ${t(TEXT.lv)} ${pr.mlvl}</span></div>
-          <span class="card-play">${t(TEXT.play)} &#9654;</span>
-        </div>
-      </a>`;
-    }).join('');
-    // Hall of Fame: the #1 run of every game (each game keeps its own top-10 leaderboard)
-    let fame = document.getElementById('hub-fame');
-    if (!fame) {
-      fame = document.createElement('section');
-      fame.id = 'hub-fame'; fame.className = 'hub-fame';
-      grid.after(fame);
-    }
-    fame.innerHTML = `<h2>🏆 ${t(TEXT.fame)}</h2><table class="ag-board"><thead><tr><th>${t(TEXT.game)}</th><th>${t(TEXT.champ)}</th><th>${t(TEXT.top)}</th><th>${t(TEXT.coins)}</th></tr></thead><tbody>` +
-      GAMES.map(g => {
-        const pr = AG.progress(g.id), top = pr.board[0];
-        return `<tr><td><a href="${g.dir}/index.html">${t(g.title)}</a></td><td>${top ? AG.esc(top.n) : `<i>${t(TEXT.none)}</i>`}</td>
-          <td>${top ? AG.fmt(top.s) : '-'}</td><td><i class="ag-coin"></i>${AG.fmt(pr.coins)}</td></tr>`;
-      }).join('') + '</tbody></table>';
-  }
-  document.getElementById('hub-lang').addEventListener('click', () => {
-    AG.setLang(AG.lang === 'en' ? 'tr' : 'en');
-    AG.sfx('sfx-page-turn', { vol: 0.4, max: 700 });
-  });
-  document.getElementById('hub-mute').addEventListener('click', () => {
-    AG.setMuted(!AG.muted);
-    AG.sfx('sfx-ui-click-soft', { vol: 0.5 });
-    render();
-  });
-  // cards: a soft tick on hover, a sparkle burst and chime on click, then open the game
-  const fxHost = document.getElementById('hub-fx');
-  grid.addEventListener('pointerover', e => {
-    const card = e.target.closest('.card');
-    if (card && !card.contains(e.relatedTarget)) AG.sfx('sfx-ui-click-soft', { vol: 0.25, rate: 1.15 });
-  });
-  grid.addEventListener('click', e => {
-    const card = e.target.closest('.card');
-    if (!card || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
-    e.preventDefault();
-    AG.sfx('rpg-item-jingle', { vol: 0.5, max: 1200 });
-    AG.fxIn(fxHost, 'cfxr2-pickup-magic-stars', e.clientX, e.clientY, 260);
-    AG.fxIn(fxHost, 'cfxr-lines-poof', e.clientX, e.clientY, 320);
-    setTimeout(() => { location.href = card.getAttribute('href'); }, 420);
-  });
-  window.addEventListener('ag-lang', render);
-  window.addEventListener('pageshow', render);
-  render();
+  window.AG_HUB = { GAMES, CATS, TEXT };
 })();
