@@ -1,0 +1,19 @@
+{
+  "space": {
+    "kind": "bg",
+    "aspect": "1:1",
+    "characters": false,
+    "prompt": "Deep space game background: a dark navy and violet starfield with soft swirls of pink and teal nebula clouds, scattered tiny stars of different sizes, a few faint distant galaxies. An even pattern edge to edge with no planets, no horizon and no single focal point, like a seamless texture, dark enough that bright planets drawn on top stand out."
+  },
+  "planets": {
+    "kind": "sprites",
+    "aspect": "1:1",
+    "characters": false,
+    "prompt": "Nine round tiny planets for a space hopping game, each a perfect circle seen from space and filling its cell, with all features painted on the surface and nothing sticking out past the round outline:\n1 (top left) a mint green grassy planet with tiny round bushes, small ponds and paths.\n2 (top middle) a pink candy planet with swirls of frosting, sprinkles and lollipop patterns.\n3 (top right) a golden yellow desert planet with dunes, small craters and tiny cacti.\n4 (middle left) a cyan blue ocean planet with small green islands and white clouds.\n5 (centre) a lavender purple crystal planet with glowing gem clusters and craters.\n6 (middle right) an orange lava planet with dark rocky plates and glowing cracks.\n7 (bottom left) a shiny five-pointed golden star of stardust with a twinkle.\n8 (bottom middle) a small blue comet with a glowing tail streaking to the left.\n9 (bottom right) a tiny white flag with a red triangle on a thin pole."
+  },
+  "folk": {
+    "kind": "sprites",
+    "aspect": "1:1",
+    "prompt": "Nine sprites for a cute space hopping game, side view:\n1 (top left) a tiny round lime green alien with one big eye, a thin antenna with a yellow ball on top, two stubby arms and two stubby feet, standing and waving.\n2 (top middle) the same tiny green alien leaping through the air, arms and feet spread out like a star, joyful.\n3 (top right) the same tiny green alien tumbling, scared, eye wide, arms flailing.\n4 (middle left) a small silver flying saucer UFO with a glass dome and colourful lights.\n5 (centre) a small red and white cartoon rocket with a flame.\n6 (middle right) a small satellite with blue solar panels.\n7 (bottom left) a small grey asteroid rock with craters.\n8 (bottom middle) a ringed gas giant planet in pastel peach and pink, small.\n9 (bottom right) a cute floating space jellyfish glowing pink."
+  }
+}

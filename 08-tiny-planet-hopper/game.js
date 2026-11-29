@@ -3,6 +3,10 @@
   const { W, H, cel, rand, clamp, pick } = AG;
   const K = 4.6e6, LEAP = 470, FOOT = 13;
   const COLORS = ['#5de2a5', '#ff7bb8', '#ffd166', '#4cc9f0', '#b388ff', '#ff9f1c'];
+  const PLANET_ART = ['pGreen', 'pCandy', 'pDesert', 'pOcean', 'pCrystal', 'pLava'];
+  const FAR = ['ufo', 'rocket', 'satellite', 'asteroid', 'giant', 'jelly', 'comet', 'asteroid'];
+  const WRAP_W = 2400, WRAP_H = 1600;
+  let far = [];   // slow far-away space traffic (parallax layer)
 
   let planets, hop, cam, fx, dust, stars, popup, trail, hops, lastPlanet, flyT;
 
@@ -11,6 +15,8 @@
   function init(api) {
     A = api;
     stars = Array.from({ length: 120 }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(1, 2.8), z: rand(0.05, 0.3) }));
+    far = FAR.map((art, i) => ({ art, x: (i + Math.random() * 0.6) * WRAP_W / FAR.length, y: rand(0, WRAP_H), w: art === 'giant' ? 110 : art === 'comet' ? 70 : rand(44, 62),
+      vx: art === 'comet' ? -90 : rand(-14, 14), vy: art === 'comet' ? 30 : rand(-8, 8), spin: art === 'asteroid' ? rand(-0.6, 0.6) : 0, ph: rand(0, 6) }));
   }
 
   function makePlanet(x, y, r) {
@@ -136,6 +142,7 @@
     cam.x += (hop.x + 140 - cam.x) * Math.min(1, dt * 3);
     cam.y += (hop.y - cam.y) * Math.min(1, dt * 3);
     if (popup) { popup.t -= dt; if (popup.t <= 0) popup = null; }
+    for (const o of far) { o.x += o.vx * dt; o.y += o.vy * dt; }
   }
 
   function down(x, y, api) { if (api.time > 0.1) leap(); }
@@ -146,9 +153,11 @@
     ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 2; ctx.setLineDash([6, 10]);
     ctx.beginPath(); ctx.arc(p.x, p.y, pull, p.rot * 0.3, p.rot * 0.3 + Math.PI * 2); ctx.stroke(); ctx.restore();
     if (p.ring) { ctx.save(); ctx.lineWidth = 12; ctx.strokeStyle = AG.INK; ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.7, p.r * 0.42, -0.35, Math.PI, Math.PI * 2); ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = '#ffd23f'; ctx.stroke(); ctx.restore(); }
-    cel.circle(ctx, p.x, p.y, p.r, p.color, { line: 6, depth: p.r * 0.28 });
+    const art = api.art[PLANET_ART[COLORS.indexOf(p.color)]];
+    const drawn = art && cel.img(ctx, art, p.x, p.y, p.r * 2.08, p.r * 2.08, { rot: p.rot });
+    if (!drawn) cel.circle(ctx, p.x, p.y, p.r, p.color, { line: 6, depth: p.r * 0.28 });
     ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, p.r - 3, 0, Math.PI * 2); ctx.clip();
-    for (const c of p.craters) {
+    for (const c of (drawn ? [] : p.craters)) {
       const a = c.a + p.rot;
       cel.circle(ctx, p.x + Math.cos(a) * p.r * c.d, p.y + Math.sin(a) * p.r * c.d, p.r * c.s, cel.shade(p.color, 0.8), { line: 3, depth: 0 });
     }
@@ -162,11 +171,22 @@
       cel.poly(ctx, [[0, 0], [16, 5], [0, 10]], '#ff3b5c', { line: 3, depth: 0 }); ctx.restore();
     }
     if (p.ring) { ctx.save(); ctx.lineWidth = 12; ctx.strokeStyle = AG.INK; ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.7, p.r * 0.42, -0.35, 0, Math.PI); ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = '#ffd23f'; ctx.stroke(); ctx.restore(); }
-    cel.gloss(ctx, p.x - p.r * 0.4, p.y - p.r * 0.45, p.r * 0.22, p.r * 0.1, 0.55);
+    if (!drawn) cel.gloss(ctx, p.x - p.r * 0.4, p.y - p.r * 0.45, p.r * 0.22, p.r * 0.1, 0.55);
   }
 
   function drawHopper(ctx, api) {
     const ang = hop.on ? hop.a + Math.PI / 2 : Math.atan2(hop.vy, hop.vx) + Math.PI / 2;
+    if (api.art.alien.naturalWidth) {
+      ctx.save(); ctx.translate(hop.x, hop.y); ctx.rotate(ang);
+      if (api.state === 'over') cel.img(ctx, api.art.alienScared, 0, 0, 44, null, { rot: api.time * 5 });
+      else if (hop.on) {
+        // squash and stretch while riding the spinning planet
+        const sq = 1 + Math.sin(api.time * 10) * 0.06;
+        cel.img(ctx, api.art.alien, 0, FOOT + 2, 40 / sq, 46 * sq, { ay: 1 });
+      } else cel.img(ctx, api.art.alienLeap, 0, 0, 50, null, { rot: Math.sin(api.time * 9) * 0.15 });
+      ctx.restore();
+      return;
+    }
     ctx.save(); ctx.translate(hop.x, hop.y); ctx.rotate(ang);
     const sq = hop.on ? 1 + Math.sin(api.time * 10) * 0.05 : 1.1;
     ctx.scale(1 / sq, sq);
@@ -180,12 +200,28 @@
 
   function draw(ctx, api) {
     cel.sky(ctx, '#0b0a2e', '#2d1458');
+    const sp = api.art.space, spaceArt = sp.complete && sp.naturalWidth;
+    if (spaceArt) {
+      // mirrored tiles of the nebula drift by at a tenth of the camera speed
+      const T = 640, px = cam.x * 0.1, py = cam.y * 0.1;
+      const i0 = Math.floor(px / T), j0 = Math.floor(py / T);
+      for (let i = i0; i <= i0 + Math.ceil(W / T) + 1; i++) for (let j = j0; j <= j0 + Math.ceil(H / T) + 1; j++) {
+        ctx.save(); ctx.translate(i * T - px + (i & 1 ? T : 0), j * T - py + (j & 1 ? T : 0));
+        ctx.scale(i & 1 ? -1 : 1, j & 1 ? -1 : 1); ctx.drawImage(sp, 0, 0, T, T); ctx.restore();
+      }
+      ctx.fillStyle = 'rgba(8,6,30,0.45)'; ctx.fillRect(0, 0, W, H);   // dim the nebula so the path and planets read
+      for (const o of far) {
+        const x = ((o.x - cam.x * 0.3) % WRAP_W + WRAP_W) % WRAP_W - 200, y = ((o.y - cam.y * 0.3) % WRAP_H + WRAP_H) % WRAP_H - 200;
+        if (x < -150 || x > W + 150 || y < -150 || y > H + 150) continue;
+        cel.img(ctx, api.art[o.art], x, y + Math.sin(api.time + o.ph) * 8, o.w, null, { rot: o.spin ? api.time * o.spin : Math.sin(api.time * 0.7 + o.ph) * 0.12, alpha: 0.8 });
+      }
+    }
     for (const s of stars) {
       const x = ((s.x - cam.x * s.z) % W + W) % W, y = ((s.y - cam.y * s.z) % H + H) % H;
       ctx.fillStyle = '#fff7c2'; ctx.fillRect(x, y, s.r, s.r);
     }
     // nebula blobs
-    ctx.save(); ctx.globalAlpha = 0.18;
+    ctx.save(); ctx.globalAlpha = spaceArt ? 0 : 0.18;
     cel.circle(ctx, ((200 - cam.x * 0.08) % (W + 400) + W + 400) % (W + 400) - 200, 160, 150, '#ff4fd8', { line: 0, depth: 0 });
     cel.circle(ctx, ((700 - cam.x * 0.06) % (W + 400) + W + 400) % (W + 400) - 200, 430, 190, '#29e7ff', { line: 0, depth: 0 });
     ctx.restore();
@@ -193,7 +229,10 @@
     ctx.save(); ctx.translate(W / 2 - cam.x, H / 2 - cam.y);
     for (const t of trail) { ctx.save(); ctx.globalAlpha = t.life; ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(t.x, t.y, 4 * t.life + 1, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
     for (const p of planets) if (Math.abs(p.x - cam.x) < W && Math.abs(p.y - cam.y) < H) drawPlanet(ctx, p, api);
-    for (const d of dust) if (!d.got) cel.star(ctx, d.x, d.y, 11, 5, 5, '#ffd23f', { line: 3, depth: 0 }, api.time * 2);
+    for (const d of dust) if (!d.got) {
+      const spin = Math.cos(api.time * 3 + d.x * 0.01);   // coin-like spin
+      if (!cel.img(ctx, api.art.stardust, d.x, d.y + Math.sin(api.time * 2.5 + d.y) * 4, 28 * Math.max(0.2, Math.abs(spin)), 28)) cel.star(ctx, d.x, d.y, 11, 5, 5, '#ffd23f', { line: 3, depth: 0 }, api.time * 2);
+    }
     // predicted leap while standing on a planet
     if (hop.on && api.state === 'playing') {
       const v = leapVel();
@@ -227,6 +266,11 @@
     },
     controls: { en: 'Tap / click / Space to leap', tr: 'Zıplamak için dokun / tıkla / Boşluk' },
     ambient: ['cavern-lonely-dark', 0.15],
+    art: {
+      space: 'art/space.webp', stardust: 'art/stardust.webp', alien: 'art/alien.webp', alienLeap: 'art/alien-leap.webp', alienScared: 'art/alien-scared.webp',
+      pGreen: 'art/p-green.webp', pCandy: 'art/p-candy.webp', pDesert: 'art/p-desert.webp', pOcean: 'art/p-ocean.webp', pCrystal: 'art/p-crystal.webp', pLava: 'art/p-lava.webp',
+      ufo: 'art/ufo.webp', rocket: 'art/rocket.webp', satellite: 'art/satellite.webp', asteroid: 'art/asteroid.webp', giant: 'art/giant.webp', jelly: 'art/jelly.webp', comet: 'art/comet.webp'
+    },
     coinRate: 0.15, mastery: 400,
     upgrades: [
       { id: 'path', icon: '🔭', max: 4, cost: 30, name: { en: 'Star Chart', tr: 'Yıldız Haritası' }, desc: { en: 'Longer leap preview per level', tr: 'Seviye başına daha uzun sıçrayış önizlemesi' } },
