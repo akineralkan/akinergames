@@ -1,0 +1,17 @@
+{
+  "city": {
+    "kind": "bg",
+    "aspect": "16:9",
+    "prompt": "Side-view game background of a city at sunset: a warm sky fading from pink at the top to golden orange near the horizon, a big soft yellow sun low on the right, a few thin streaky pink clouds, and a skyline of purple and violet skyscrapers with small glowing yellow windows along the bottom third of the image, taller towers in the back and lower buildings in front. The middle and upper sky is open and calm."
+  },
+  "sprites": {
+    "kind": "sprites",
+    "aspect": "1:1",
+    "prompt": "Nine sprites for a tower-stacking construction game:\n1 (top left) a wide, short construction foundation platform made of grey stone blocks with a steel girder edge and yellow-black hazard stripes on the front, seen straight from the side, much wider than tall.\n2 (top middle) a big yellow crane hook hanging from a short steel chain, side view.\n3 (top right) a cute chibi construction worker in a yellow hard hat and orange safety vest, standing and holding a rolled blueprint, friendly smile.\n4 (middle left) the same chibi construction worker cheering with both arms raised, mouth open in joy.\n5 (centre) the same chibi construction worker scared, both hands on the hard hat, eyes wide, knees bent.\n6 (middle right) a fluffy cartoon cloud tinted soft pink by the sunset.\n7 (bottom left) a striped red and yellow hot air balloon with a wicker basket.\n8 (bottom middle) a small chubby red and white blimp airship seen from the side.\n9 (bottom right) a long thin cartoon cloud, white with a soft peach underside."
+  },
+  "pigeon": {
+    "kind": "frames",
+    "aspect": "1:1",
+    "prompt": "A 2 by 2 grid holding 4 animation frames of one cute cartoon grey pigeon flying to the right, seen from the side: frame 1 wings fully up, frame 2 wings level, frame 3 wings fully down, frame 4 wings level again, forming a smooth flapping loop. Same pigeon, same size and position in every frame."
+  }
+}

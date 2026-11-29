@@ -5,6 +5,7 @@
   const COLORS = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#c77dff', '#ff9f1c', '#2ec4b6'];
 
   let stack, cur, debris, fx, camY, camTarget, phase, speed, combo, popup, swipe, city;
+  let hook, cheer, sky, pigeons, pigeonIn;   // generated-art motion: crane hook, worker mood, drifting sky things
 
   let A, tol = 6, speedCap = 4.2, nets = 0;   // set from the upgrades each run
   function init(api) {
@@ -16,6 +17,11 @@
       city.push({ x, w, h: rand(80, 260), c: Math.random() < 0.5 ? '#7a5ca8' : '#9a6fb8', layer: Math.random() < 0.5 ? 0 : 1 });
       x += w + rand(-10, 10);
     }
+    sky = [
+      { art: 'cloud', x: 120, y: 90, w: 170, v: 7, k: 0.1 }, { art: 'cloudLong', x: 560, y: 60, w: 230, v: 4, k: 0.06 },
+      { art: 'cloud', x: 820, y: 210, w: 120, v: 10, k: 0.14 }, { art: 'balloon', x: 700, y: 150, w: 54, v: 5, k: 0.2, bob: 1 },
+      { art: 'blimp', x: -200, y: 70, w: 110, v: 16, k: 0.12 }
+    ];
   }
 
   function newBlock() {
@@ -35,7 +41,9 @@
     tol = 6 + 3 * api.lvl('laser'); speedCap = 4.2 * slow; nets = api.lvl('net');
     stack = [{ cx: CX, w: BASE_W, color: '#8b6b4a', shape: 'base' }];
     debris = []; fx = []; camY = 0; camTarget = 0; speed = 1.6 * slow; combo = 0; popup = null; swipe = null;
+    cheer = 0; pigeons = []; pigeonIn = 3;
     newBlock();
+    hook = { x: cur.cx, y: -140 };
   }
 
   const rowTop = row => BASE_Y - (row + 1) * BH + camY;   // screen y of a row's top edge
@@ -98,6 +106,7 @@
       api.addScore(1 + combo);
       if (combo % 3 === 0) api.addCoins(2);
       popup = { t: 1, text: { en: `PERFECT x${combo}`, tr: `MÜKEMMEL x${combo}` } };
+      cheer = 1.2;
       cel.burst(fx, top.cx, rowTop(row) + BH / 2, 22, ['#fff', '#ffd23f', cur.color], { max: 300 });
     } else {
       combo = 0;
@@ -141,6 +150,20 @@
     }
     for (const d of debris) { d.vy += 1500 * dt; d.cx += d.vx * dt; d.y += d.vy * dt; d.rot += d.vr * dt; }
     debris = debris.filter(d => d.y < H + 300 + camY);
+    // the crane hook carries the block, lets go on a drop, then comes back down for the next one
+    const hy = cur.dropping ? -150 : rowTop(cur.row) + 8;
+    hook.y += (hy - hook.y) * Math.min(1, dt * (cur.dropping ? 2.5 : 7));
+    if (!cur.dropping) hook.x += (cur.cx - hook.x) * Math.min(1, dt * 18);
+    cheer = Math.max(0, cheer - dt);
+    for (const o of sky) { o.x += o.v * dt; if (o.x > W + 160) o.x = -160 - o.w; }
+    pigeonIn -= dt;
+    if (pigeonIn <= 0) {
+      pigeonIn = rand(6, 12);
+      const y0 = rand(80, 300), n = 1 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) pigeons.push({ x: -40 - i * 50, y: y0 + rand(-20, 20), v: rand(120, 170), ph: rand(0, 4) });
+    }
+    for (const b of pigeons) { b.x += b.v * dt; b.ph += dt * 11; }
+    pigeons = pigeons.filter(b => b.x < W + 60);
     if (popup) { popup.t -= dt; if (popup.t <= 0) popup = null; }
   }
 
@@ -170,6 +193,7 @@
   function drawBlock(ctx, cx, y, w, color, shape, rot) {
     ctx.save(); ctx.translate(cx, y + BH / 2); if (rot) ctx.rotate(rot);
     const x = -w / 2, yy = -BH / 2;
+    if (shape === 'base' && cel.img(ctx, A.art.base, 0, yy - 6, w + 20, BH + 66, { ay: 0 })) { ctx.restore(); return; }
     if (shape === 'base') {
       cel.rect(ctx, x, yy, w, BH + 40, color, { line: 6, depth: 10 }, 8);
       for (let i = 0; i < w / 40 - 1; i++) cel.rect(ctx, x + 14 + i * 40, yy + 12, 24, 10, '#6b4f36', { line: 3, depth: 0 }, 3);
@@ -185,10 +209,24 @@
 
   function draw(ctx, api) {
     cel.sky(ctx, '#ff8fb1', '#ffd36e');
-    cel.circle(ctx, 760, 150 + camY * 0.05, 70, '#fff3a6', { line: 6, depth: 14, shade: '#ffd23f' });
-    cel.cloud(ctx, 200, 110 + camY * 0.1, 0.8);
-    cel.cloud(ctx, 620, 230 + camY * 0.15, 0.6);
-    for (const b of city) {
+    // the generated sunset city sinks slowly as the tower climbs, breathing a little (Ken Burns)
+    ctx.save();
+    const z = 1.2 + Math.sin(api.time * 0.08) * 0.02;
+    ctx.translate(W / 2, H / 2 + Math.min(camY * 0.08, 60));
+    ctx.scale(z, z);
+    const cityArt = cel.cover(ctx, api.art.city, -W / 2, -H / 2, W, H);
+    ctx.restore();
+    if (cityArt) {
+      for (const o of sky) {
+        const yy = o.y + camY * o.k + (o.bob ? Math.sin(api.time * 0.8) * 8 : 0);
+        cel.img(ctx, api.art[o.art], o.x, yy, o.w);
+      }
+      for (const b of pigeons) cel.img(ctx, api.art.pigeon, b.x, b.y + camY * 0.3 + Math.sin(b.ph * 0.5) * 6, 46, null, { frame: b.ph });
+    }
+    if (!cityArt) cel.circle(ctx, 760, 150 + camY * 0.05, 70, '#fff3a6', { line: 6, depth: 14, shade: '#ffd23f' });
+    if (!cityArt) cel.cloud(ctx, 200, 110 + camY * 0.1, 0.8);
+    if (!cityArt) cel.cloud(ctx, 620, 230 + camY * 0.15, 0.6);
+    for (const b of (cityArt ? [] : city)) {
       const k = b.layer ? 0.35 : 0.2;
       const top = H - b.h - (b.layer ? 20 : 60) + camY * k;
       cel.rect(ctx, b.x, top, b.w, b.h + 200, b.layer ? '#6a4c98' : '#a77bc9', { line: 4, depth: 8 }, 3);
@@ -201,6 +239,9 @@
       if (y > H + 60 || y < -60) continue;
       drawBlock(ctx, stack[i].cx, y, stack[i].w, stack[i].color, stack[i].shape);
     }
+    const worker = api.state === 'over' ? api.art.workerScared : cheer > 0 ? api.art.workerCheer : api.art.worker;
+    const jump = cheer > 0 ? Math.abs(Math.sin(cheer * 9)) * 14 : Math.sin(api.time * 2.2) * 2;
+    cel.img(ctx, worker, CX - BASE_W / 2 - 62, BASE_Y + 34 + camY - jump, 58, null, { ay: 1 });
     // current block + guide
     if (api.state !== 'over' || cur.dropping) {
       const top = stack[stack.length - 1];
@@ -208,6 +249,13 @@
       ctx.save(); ctx.setLineDash([10, 8]); ctx.strokeStyle = 'rgba(26,16,48,0.55)'; ctx.lineWidth = 3;
       ctx.strokeRect(top.cx - top.w / 2, ty, top.w, BH); ctx.restore();
       drawBlock(ctx, cur.cx, rowTop(cur.row), cur.w, cur.color, cur.shape);
+    }
+    if (api.art.hook.naturalWidth && hook.y > -130) {
+      const hw = 34, hh = hw * api.art.hook.naturalHeight / api.art.hook.naturalWidth;
+      const sway = cur.dropping ? 0 : Math.cos(phase) * 0.06;
+      ctx.save(); ctx.strokeStyle = AG.INK; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(hook.x, -10); ctx.lineTo(hook.x, hook.y - hh + 6); ctx.stroke(); ctx.restore();
+      cel.img(ctx, api.art.hook, hook.x, hook.y - hh, hw, hh, { ay: 0, rot: sway });
     }
     for (const d of debris) drawBlock(ctx, d.cx, d.y + camY, d.w, d.color, 'box', d.rot);
     if (swipe && swipe.moved > 14) {
@@ -232,6 +280,12 @@
       tr: 'Kesmek için bloğun üstünden kaydır · Bırakmak için tıkla / dokun veya Boşluk'
     },
     ambient: ['birds-1', 0.15],
+    art: {
+      city: 'art/city.webp', base: 'art/base.webp', hook: 'art/hook.webp',
+      worker: 'art/worker.webp', workerCheer: 'art/worker-cheer.webp', workerScared: 'art/worker-scared.webp',
+      cloud: 'art/cloud.webp', cloudLong: 'art/cloud-long.webp', balloon: 'art/balloon.webp', blimp: 'art/blimp.webp',
+      pigeon: { src: 'art/pigeon.webp', frames: 4 }
+    },
     coinRate: 2, mastery: 60,
     upgrades: [
       { id: 'crane', icon: '🏗️', max: 5, cost: 30, name: { en: 'Steady Crane', tr: 'Sakin Vinç' }, desc: { en: 'Blocks swing 8% slower per level', tr: 'Bloklar seviye başına %8 daha yavaş sallanır' } },
