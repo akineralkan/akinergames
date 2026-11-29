@@ -46,7 +46,7 @@ const body = {
 };
 const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
   method: 'POST',
-  headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'X-Title': 'AkinerGames art' },
+  headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'X-Title': 'NobleGames art' },
   body: JSON.stringify(body)
 });
 const json = await res.json().catch(() => ({}));

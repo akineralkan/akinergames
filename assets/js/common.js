@@ -1,4 +1,4 @@
-/* AkinerGames shared game shell + cel-shade drawing kit.
+/* NobleGames shared game shell + cel-shade drawing kit.
    Classic script (no modules) so every page also works straight from file://. */
 (function () {
   'use strict';
@@ -639,7 +639,7 @@
     }
     function refresh() {
       document.documentElement.lang = lang;
-      document.title = tx(def.title) + ' · AkinerGames';
+      document.title = tx(def.title) + ' · NobleGames';
       $('.ag-title').textContent = tx(def.title);
       $('.ag-home span').textContent = ui('home');
       $('.ag-lang').textContent = ui('langBtn');

@@ -1,4 +1,4 @@
-# AkinerGames: agent notes
+# NobleGames: agent notes
 
 A static website of cel-shaded cartoon mini games, one folder per game (`NN-name/index.html` + `game.js`).
 Plain classic scripts (no modules, no build), so every page runs straight from `file://`.

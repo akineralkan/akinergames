@@ -1,4 +1,4 @@
-Sound effects used in AkinerGames.
+Sound effects used in NobleGames.
 All are Creative Commons (CC0 or CC BY) and come from Freesound (https://freesound.org).
 CC BY sounds require this attribution: keep this file next to the sounds.
 

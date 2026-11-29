@@ -1,4 +1,4 @@
-/* AkinerGames hub page: the featured 3D carousel (swipe, drag, arrows, keys, autoplay, filmstrip),
+/* NobleGames hub page: the featured 3D carousel (swipe, drag, arrows, keys, autoplay, filmstrip),
    "Surprise me", the title marquee, the game library (category chips, search, sort, tilt cards),
    "Jump back in", the Hall of Fame and the iris wipe into a game. Data comes from landing.js (window.AG_HUB). */
 (function () {
@@ -543,7 +543,7 @@
 
   /* ---------- page ---------- */
   function renderAll() {
-    document.title = 'AkinerGames';
+    document.title = 'NobleGames';
     $('hub-lang').textContent = t(TEXT.lang);
     $('hub-tag').textContent = t(TEXT.tag);
     $('hub-footer').innerHTML = `${t(TEXT.footer)} · <a href="assets/sounds/CREDITS.txt">${t(TEXT.credits)}</a>`;

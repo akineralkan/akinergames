@@ -1,4 +1,4 @@
-# AkinerGames design rules
+# NobleGames design rules
 
 These rules apply to **every game in this folder**: the ten that exist now and every game added later.
 `node tools/check-games.mjs` enforces them and fails on any game that breaks one.

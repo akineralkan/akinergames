@@ -1,5 +1,5 @@
 {
-  "name": "akinergames",
+  "name": "noble-games",
   "private": true,
   "description": "Tooling only: the site itself is plain static files with no build.",
   "scripts": {

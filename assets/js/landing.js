@@ -1,4 +1,4 @@
-/* AkinerGames hub data: the games (GAMES), their categories (CATS, TAGS) and the hub text. assets/js/hub.js draws the page. */
+/* NobleGames hub data: the games (GAMES), their categories (CATS, TAGS) and the hub text. assets/js/hub.js draws the page. */
 (function () {
   'use strict';
   const S = 'stroke="#1a1030" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
@@ -298,7 +298,7 @@
     tag: { en: '27 bite-sized cartoon games. Earn coins, buy upgrades and climb every leaderboard!', tr: '27 minik çizgi film oyunu. Altın kazan, geliştirme al ve her liderlik tablosunda yüksel!' },
     play: { en: 'PLAY', tr: 'OYNA' },
     best: { en: 'Best', tr: 'En iyi' },
-    footer: { en: 'Made with love by Akiner · Free to play in any browser', tr: 'Akiner tarafından sevgiyle yapıldı · Her tarayıcıda ücretsiz' },
+    footer: { en: 'Made with love by Noble Games · Free to play in any browser', tr: 'Noble Games tarafından sevgiyle yapıldı · Her tarayıcıda ücretsiz' },
     credits: { en: 'Sound credits (Freesound)', tr: 'Ses emeği geçenler (Freesound)' },
     lang: { en: 'TÜRKÇE', tr: 'ENGLISH' },
     fame: { en: 'Hall of Fame', tr: 'Şöhretler Listesi' },

@@ -1,4 +1,4 @@
-/* The shared look of every generated AkinerGames image (tools/ART.md). gen-art.mjs appends styleFor(kind) to
+/* The shared look of every generated NobleGames image (tools/ART.md). gen-art.mjs appends styleFor(kind) to
    each prompt, so the games match each other and the code-drawn cel-shaded parts (AG.cel) around them. */
 export const STYLE = 'Art style: bold cartoon mobile-game art in a Western comic book style, clean thick black ink outlines, ' +
   'rich cel-shaded flat colours with hard-edged shadow shapes, bright saturated playful palette, crisp, highly detailed, 8k.';
