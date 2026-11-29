@@ -7,6 +7,8 @@
 
   let A, bombEvery = 9, minDrop = 5, guide = 26;   // set from the upgrades each run
   let grid, shift, shot, loaded, next, aim, fx, falling, dropTimer, dropEvery, slide, shots, popup, keyAim;
+  let cheer = 0, sparks = [], bats = [], batIn = 4, owlBlink = 3;   // generated-art motion
+  const BUBBLE_ART = ['bPink', 'bCyan', 'bYellow', 'bGreen', 'bPurple'];
 
   const key = (r, c) => r * 100 + c;
   const odd = r => (r + shift) & 1;
@@ -39,6 +41,7 @@
   function reset(api) {
     bombEvery = 9 - api.lvl('bomb'); minDrop = 5 + 0.6 * api.lvl('ceiling'); guide = 26 + 8 * api.lvl('guide');
     grid = new Map(); shift = 0; slide = 0; shot = null; fx = []; falling = []; shots = 0; popup = null; keyAim = null;
+    cheer = 0; sparks = []; bats = []; batIn = 4;
     for (let r = 0; r < 6; r++) for (let c = 0; c < COLS; c++) if (valid(r, c)) grid.set(key(r, c), { color: pick(COLORS), bomb: Math.random() < 0.03 });
     slide = 0;
     loaded = makeAmmo(); next = makeAmmo();
@@ -78,6 +81,7 @@
     grid.delete(key(r, c));
     list.push({ r, c, b });
     cel.burst(fx, cx(r, c), cy(r), 7, [b.color, '#ffffff'], { max: 240 });
+    if (sparks.length < 40) sparks.push({ x: cx(r, c), y: cy(r), vx: rand(-40, 40), vy: rand(-140, -70), t: 1, rot: rand(0, 6), s: rand(18, 30) });
     if (list.length <= 8) A.fx('cfxr2-bubbles-burst', cx(r, c), cy(r), 90, { hold: 1200 });
   }
 
@@ -138,6 +142,7 @@
       api.sfx('sfx-coin-bag', { vol: 0.5 });
       falling.slice(-dropped).slice(0, 4).forEach(f => api.fx('cfxr2-pickup-magic-star', f.x, f.y, 80));
     }
+    if (popped.length + dropped >= 5 || chain) cheer = 1.4;
     if (chain || popped.length + dropped >= 8) popup = { t: 1.1, text: chain ? { en: `CHAIN x${chain + 1}!`, tr: `ZİNCİR x${chain + 1}!` } : { en: 'BUBBLE BURST!', tr: 'BALONCUK PATLAMASI!' } };
     if (!grid.size) {
       api.sfx('sfx-victory-trumpets', { vol: 0.55, max: 3000 });
@@ -171,6 +176,14 @@
       api.fx('cfxr4-ambient-dust-brown', W / 2, TOP + 20, 700, { hold: 1200 });
       addRow(); dropEvery = Math.max(minDrop, dropEvery - 0.35); dropTimer = dropEvery; }
     if (popup) { popup.t -= dt; if (popup.t <= 0) popup = null; }
+    cheer = Math.max(0, cheer - dt);
+    for (const p of sparks) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 60 * dt; p.t -= dt * 0.9; p.rot += dt * 3; }
+    sparks = sparks.filter(p => p.t > 0);
+    owlBlink -= dt; if (owlBlink < -0.25) owlBlink = rand(2.5, 6);
+    batIn -= dt;
+    if (batIn <= 0) { batIn = rand(7, 14); const dir = Math.random() < 0.5 ? 1 : -1; bats.push({ x: dir > 0 ? -60 : W + 60, y: rand(70, 260), v: dir * rand(140, 200), ph: rand(0, 4) }); }
+    for (const b of bats) { b.x += b.v * dt; b.ph += dt * 12; }
+    bats = bats.filter(b => b.x > -100 && b.x < W + 100);
     for (const k of grid.keys()) if (cy(Math.floor(k / 100)) + R > DANGER + 4 && slide <= 0) {
       popup = { t: 2, text: { en: 'THE BUBBLES CROSSED!', tr: 'BALONCUKLAR GEÇTİ!' } };
       api.sfx('monster-growl-cthulhu', { vol: 0.4, max: 1800 });
@@ -192,6 +205,17 @@
 
   function drawBubble(ctx, x, y, b, r) {
     r = r || R - 1;
+    const t = performance.now() / 1000;
+    if (b.bomb && cel.img(ctx, A.art.bomb, x, y - r * 0.12, r * 2.25, null, { rot: Math.sin(t * 6 + x) * 0.08 })) {
+      // the fuse spark flickers
+      cel.star(ctx, x + r * 0.78, y - r * 1.02, 6 + Math.sin(t * 30) * 2, 3, 5, '#ffd23f', { line: 2, depth: 0 }, t * 8);
+      return;
+    }
+    const art = !b.bomb && A.art[BUBBLE_ART[COLORS.indexOf(b.color)]];
+    if (art) {
+      const wob = 1 + Math.sin(t * 3 + x * 0.05 + y * 0.03) * 0.03;   // bubbles breathe a little
+      if (cel.img(ctx, art, x, y, r * 2.12 * wob, r * 2.12 / wob)) return;
+    }
     if (b.bomb) {
       cel.circle(ctx, x, y, r, '#2b2238', { line: 4, depth: 6, shade: '#160f22' });
       cel.line(ctx, x + r * 0.5, y - r * 0.7, x + r * 0.9, y - r * 1.1, '#c9a66b', 4);
@@ -215,6 +239,32 @@
 
   function draw(ctx, api) {
     cel.sky(ctx, '#2a1550', '#5b2a86');
+    ctx.save();
+    const z = 1.03 + Math.sin(api.time * 0.07) * 0.02;
+    ctx.translate(W / 2, H / 2); ctx.scale(z, z);
+    const labArt = cel.cover(ctx, api.art.lab, -W / 2, -H / 2, W, H);
+    ctx.restore();
+    if (labArt) drawLab(ctx, api); else drawCodeLab(ctx);
+    drawField(ctx, api, labArt);
+  }
+
+  function drawLab(ctx, api) {
+    // candle light breathing over the shelves
+    const flick = 0.1 + Math.sin(api.time * 7) * 0.025 + Math.sin(api.time * 17) * 0.02;
+    for (const [x, y] of [[70, 470], [890, 420]]) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 170);
+      g.addColorStop(0, `rgba(255,190,90,${flick})`); g.addColorStop(1, 'rgba(255,190,90,0)');
+      ctx.fillStyle = g; ctx.fillRect(x - 170, y - 170, 340, 340);
+    }
+    // a dark glass pane behind the field keeps the bubbles readable
+    ctx.save(); ctx.fillStyle = 'rgba(18,8,36,0.58)';
+    ctx.beginPath(); ctx.roundRect(LEFT - 4, 0, RIGHT - LEFT + 8, H, 18); ctx.fill(); ctx.restore();
+    for (const b of bats) cel.img(ctx, api.art.bat, b.x, b.y + Math.sin(b.ph * 0.4) * 10, 54, null, { frame: b.ph, flip: b.v < 0, alpha: 0.85 });
+    cel.img(ctx, owlBlink < 0 ? api.art.owlSleep : api.art.owl, 58, 240 + Math.sin(api.time * 1.3) * 2, 74, null, { ay: 1 });
+    cel.img(ctx, api.art.book, 903, 300 + Math.sin(api.time * 1.6) * 10, 84, null, { rot: Math.sin(api.time * 1.1) * 0.08 });
+  }
+
+  function drawCodeLab(ctx) {
     // stone wall + shelves
     ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 3;
     for (let y = 0; y < H; y += 40) for (let x = (y / 40) % 2 ? 0 : 40; x < W; x += 80) ctx.strokeRect(x, y, 80, 40);
@@ -228,6 +278,9 @@
         for (let j = 0; j < 2; j++) drawFlask(ctx, x0 + w * (0.3 + j * 0.4), sy - 2, COLORS[(i * 2 + j + side) % 5], 0.8);
       }
     }
+  }
+
+  function drawField(ctx, api, labArt) {
     // danger line
     ctx.save(); ctx.setLineDash([16, 10]); ctx.strokeStyle = '#ff3b5c'; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.moveTo(LEFT, DANGER); ctx.lineTo(RIGHT, DANGER); ctx.stroke(); ctx.restore();
@@ -251,9 +304,24 @@
       ctx.restore();
     }
     // cauldron
-    cel.ellipse(ctx, SX, SY + 26, 92, 22, 0, '#24192f', { line: 5, depth: 0 });
-    cel.shape(ctx, c => { c.moveTo(SX - 80, SY); c.quadraticCurveTo(SX - 92, SY + 58, SX, SY + 62); c.quadraticCurveTo(SX + 92, SY + 58, SX + 80, SY); c.closePath(); }, '#3a2b4c', { line: 6, depth: 12 });
-    cel.ellipse(ctx, SX, SY, 80, 16, 0, '#5de2a5', { line: 5, depth: 4 });
+    if (labArt) {
+      const danger = [...grid.keys()].some(k => cy(Math.floor(k / 100)) + R > DANGER - ROWH * 1.5);
+      const who = api.state === 'over' || danger ? api.art.alchScared : cheer > 0 ? api.art.alchCheer : api.art.alch;
+      const hop = cheer > 0 ? Math.abs(Math.sin(cheer * 8)) * 16 : Math.sin(api.time * 2) * 2;
+      cel.img(ctx, who, SX - 205, H + 4 - hop, 104, null, { ay: 1, rot: danger ? Math.sin(api.time * 30) * 0.03 : 0 });
+      const sq = 1 + Math.sin(api.time * 4) * 0.025;
+      cel.img(ctx, api.art.cauldron, SX, SY - 36, 156 * sq, 182 / sq, { ay: 0 });
+      // potion bubbles burble out of the cauldron
+      for (let i = 0; i < 4; i++) {
+        const p = (api.time * 0.7 + i / 4) % 1;
+        ctx.save(); ctx.globalAlpha = 1 - p; ctx.fillStyle = '#9dff7a'; ctx.strokeStyle = AG.INK; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(SX - 40 + i * 26 + Math.sin(p * 9 + i) * 6, SY - 14 - p * 46, 4 + i % 2 * 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+    } else {
+      cel.ellipse(ctx, SX, SY + 26, 92, 22, 0, '#24192f', { line: 5, depth: 0 });
+      cel.shape(ctx, c => { c.moveTo(SX - 80, SY); c.quadraticCurveTo(SX - 92, SY + 58, SX, SY + 62); c.quadraticCurveTo(SX + 92, SY + 58, SX + 80, SY); c.closePath(); }, '#3a2b4c', { line: 6, depth: 12 });
+      cel.ellipse(ctx, SX, SY, 80, 16, 0, '#5de2a5', { line: 5, depth: 4 });
+    }
     cel.text(ctx, api.t({ en: 'next', tr: 'sıradaki' }), SX + 130, SY + 4, 16, '#ffffff', { line: 3 });
     drawBubble(ctx, SX + 130, SY + 30, next, 15);
     ctx.save(); ctx.translate(SX, SY - 20); ctx.rotate(aim + Math.PI / 2);
@@ -262,6 +330,7 @@
     if (!shot) drawBubble(ctx, SX, SY - 20, loaded);
     if (shot) drawBubble(ctx, shot.x, shot.y, shot);
     cel.particles(ctx, fx, 1 / 60);
+    for (const p of sparks) cel.img(ctx, api.art.sparkle, p.x, p.y, p.s, null, { rot: p.rot, alpha: Math.min(1, p.t * 1.5) });
     if (popup) cel.text(ctx, api.t(popup.text), W / 2, 300 - (1 - popup.t) * 30, 44, '#ffd23f');
   }
 
@@ -277,6 +346,12 @@
       tr: 'Fare: nişan al, atmak için tıkla · Dokunmatik: nişan için sürükle, atmak için bırak · Oklar + Boşluk da çalışır'
     },
     ambient: ['potion-bubbles', 0.12],
+    art: {
+      lab: 'art/lab.webp', cauldron: 'art/cauldron.webp', bomb: 'art/bomb.webp', book: 'art/book.webp', sparkle: 'art/sparkle.webp',
+      bPink: 'art/b-pink.webp', bCyan: 'art/b-cyan.webp', bYellow: 'art/b-yellow.webp', bGreen: 'art/b-green.webp', bPurple: 'art/b-purple.webp',
+      alch: 'art/alch.webp', alchCheer: 'art/alch-cheer.webp', alchScared: 'art/alch-scared.webp',
+      owl: 'art/owl.webp', owlSleep: 'art/owl-sleep.webp', bat: { src: 'art/bat.webp', frames: 4 }
+    },
     coinRate: 0.02, mastery: 6000,
     upgrades: [
       { id: 'bomb', icon: '💣', max: 4, cost: 35, name: { en: 'Bomb Brewing', tr: 'Bomba Demleme' }, desc: { en: 'A bomb bubble one shot sooner per level', tr: 'Seviye başına bir atış daha erken bomba' } },

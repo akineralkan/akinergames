@@ -1,0 +1,24 @@
+{
+  "lab": {
+    "kind": "bg",
+    "aspect": "16:9",
+    "characters": false,
+    "prompt": "Side-view game background of a cosy wizard alchemy laboratory at night, seen straight from the front: tall wooden shelves crowded with glowing potion bottles in pink, cyan, yellow, green and purple on the far left and far right edges, hanging dried herbs and a brass telescope, a few candles. The wide middle of the picture is a calm, dark purple stone wall with only faint brick shapes and soft violet shadow, nothing busy, so coloured bubbles drawn on top stay readable. The bottom centre is a dark wooden floor. Moody purple and indigo palette with warm candle glow."
+  },
+  "bubbles": {
+    "kind": "sprites",
+    "aspect": "1:1",
+    "characters": false,
+    "prompt": "Nine sprites for a bubble-shooter alchemy game, front view:\n1 (top left) a glossy round magic bubble, hot pink, with a bright white shine highlight top left and a tiny swirl of sparkles inside.\n2 (top middle) the same glossy round magic bubble in cyan blue.\n3 (top right) the same glossy round magic bubble in golden yellow.\n4 (middle left) the same glossy round magic bubble in mint green.\n5 (centre) the same glossy round magic bubble in lavender purple.\n6 (middle right) a round black cartoon bomb with a short fuse and a little red skull mark on the front.\n7 (bottom left) a big black iron witch cauldron seen from the front, full of bubbling bright green potion, with small feet.\n8 (bottom middle) an open floating spellbook with glowing pages.\n9 (bottom right) a tall wax candle with a warm flame."
+  },
+  "folk": {
+    "kind": "sprites",
+    "aspect": "1:1",
+    "prompt": "Nine sprites for a bubble-shooter alchemy game, front view:\n1 (top left) a cute chibi young alchemist in a purple wizard hat and robe with round goggles on the hat, holding a small glowing flask, friendly smile.\n2 (top middle) the same chibi alchemist cheering with both arms raised, sparkles around.\n3 (top right) the same chibi alchemist scared, both hands on the cheeks, eyes wide.\n4 (middle left) a round fluffy white owl perched, big golden eyes.\n5 (centre) the same owl with eyes closed, sleepy.\n6 (middle right) a small purple potion bottle with a cork, glowing.\n7 (bottom left) a small green potion bottle with a cork, glowing.\n8 (bottom middle) a little bright pink star-shaped magic sparkle.\n9 (bottom right) a rolled parchment scroll with a red wax seal."
+  },
+  "bat": {
+    "kind": "frames",
+    "aspect": "1:1",
+    "prompt": "A 2 by 2 grid holding 4 animation frames of one cute cartoon purple bat flying to the right, seen from the front: frame 1 wings fully up, frame 2 wings level, frame 3 wings fully down, frame 4 wings level again, forming a smooth flapping loop. Same bat, same size and position in every frame."
+  }
+}
